@@ -718,9 +718,10 @@
                 display: block;
             }
             .sheet {
+                display: block;
                 width: 215.9mm;
                 height: auto;
-                min-height: 279.4mm;
+                min-height: 0;
                 overflow: visible;
                 box-shadow: none;
                 margin: 0;
@@ -731,6 +732,13 @@
             .sheet:last-child {
                 page-break-after: auto;
                 break-after: auto;
+            }
+            .sheet-body {
+                display: block;
+                flex: none;
+            }
+            .corp-footer {
+                position: static;
             }
             .legal-prose {
                 font-size: 8.7pt;
