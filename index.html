@@ -719,16 +719,42 @@
             }
             .sheet {
                 width: 215.9mm;
-                height: 279.4mm;
+                height: auto;
+                min-height: 279.4mm;
+                overflow: visible;
                 box-shadow: none;
                 margin: 0;
-                padding: 14mm 18mm 14mm 16mm;
+                padding: 12mm 16mm 12mm 16mm;
                 page-break-after: always;
                 break-after: page;
             }
             .sheet:last-child {
                 page-break-after: auto;
                 break-after: auto;
+            }
+            .legal-prose {
+                font-size: 8.7pt;
+                line-height: 1.40;
+            }
+            .legal-prose p {
+                margin-bottom: 6px;
+            }
+            .section-banner {
+                margin: 9px 0 6px 0;
+            }
+            .sub-banner {
+                margin: 8px 0 5px 0;
+            }
+            .signatures-grid {
+                margin-top: 22px;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .sig-role {
+                margin-bottom: 30px;
+            }
+            .legal-list li {
+                margin-bottom: 3.5px;
             }
             .dyn {
                 background-color: transparent !important;
@@ -1028,7 +1054,7 @@
             <footer class="corp-footer">
                 <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
                 <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
-                <span class="folio-num">Página 1 de 7</span>
+                <span class="folio-num">Página 1</span>
             </footer>
         </section>
 
@@ -1094,7 +1120,7 @@
             <footer class="corp-footer">
                 <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
                 <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
-                <span class="folio-num">Página 2 de 7</span>
+                <span class="folio-num">Página 2</span>
             </footer>
         </section>
 
@@ -1144,7 +1170,7 @@
             <footer class="corp-footer">
                 <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
                 <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
-                <span class="folio-num">Página 3 de 7</span>
+                <span class="folio-num">Página 3</span>
             </footer>
         </section>
 
@@ -1189,7 +1215,7 @@
             <footer class="corp-footer">
                 <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
                 <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
-                <span class="folio-num">Página 4 de 7</span>
+                <span class="folio-num">Página 4</span>
             </footer>
         </section>
 
@@ -1247,7 +1273,7 @@
             <footer class="corp-footer">
                 <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
                 <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
-                <span class="folio-num">Página 5 de 7</span>
+                <span class="folio-num">Página 5</span>
             </footer>
         </section>
 
@@ -1377,7 +1403,7 @@
             <footer class="corp-footer">
                 <span><strong>AM Bienes Raíces</strong> &bull; Control de Calidad Operativa</span>
                 <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
-                <span class="folio-num">Página 6 de 7</span>
+                <span class="folio-num">Página 6</span>
             </footer>
         </section>
 
@@ -1444,7 +1470,7 @@
             <footer class="corp-footer">
                 <span><strong>AM Bienes Raíces</strong> &bull; Garantías y Custodia Patrimonial</span>
                 <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
-                <span class="folio-num">Página 7 de 7</span>
+                <span class="folio-num">Página 7</span>
             </footer>
         </section>
 
