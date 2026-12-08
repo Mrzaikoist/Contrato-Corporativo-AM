@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Generador de Contrato Corporativo - AM Bienes Raíces</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+        :root {
+            --am-navy: #0c2b4b;
+            --am-blue: #1d70b8;
+            --am-light-blue: #e8f1f8;
+            --am-gold: #c59b27;
+            --text-dark: #1a1f24;
+            --text-muted: #52606d;
+            --border-fine: #cbd5e1;
+            --bg-app: #eef2f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-app);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-dark);
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ================= PANEL LATERAL DE CAPTURA ================= */
+        .sidebar-form {
+            width: 450px;
+            background: #ffffff;
+            border-right: 1px solid var(--border-fine);
+            padding: 22px;
+            overflow-y: auto;
+            max-height: 100vh;
+            position: sticky;
+            top: 0;
+            box-shadow: 4px 0 16px rgba(12, 43, 75, 0.06);
+            z-index: 10;
+        }
+
+        .brand-banner {
+            background: linear-gradient(135deg, var(--am-navy) 0%, var(--am-blue) 100%);
+            color: #fff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-bottom: 4px solid var(--am-gold);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-banner .mini-logo {
+            width: 48px;
+            height: 60px;
+            background: linear-gradient(180deg, #3a8ee6 0%, #1d70b8 100%);
+            border: 1.5px solid rgba(255,255,255,0.7);
+            border-radius: 6px;
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            font-weight: 800;
+            font-size: 9px;
+            line-height: 1.05;
+            flex-shrink: 0;
+        }
+
+        .brand-banner .mini-logo svg {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 32px;
+            height: 34px;
+        }
+
+        .brand-banner h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .brand-banner p {
+            margin: 4px 0 0;
+            font-size: 11.5px;
+            opacity: 0.9;
+        }
+
+        .form-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .form-card h3 {
+            margin: 0 0 12px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--am-navy);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--am-blue);
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-family: inherit;
+            background: #fff;
+            color: #0f172a;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--am-blue);
+            box-shadow: 0 0 0 3px rgba(29, 112, 184, 0.15);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 52px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .auto-badge {
+            background: #dcfce7;
+            color: #166534;
+            font-size: 9.5px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--am-blue), var(--am-navy));
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(12, 43, 75, 0.25);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(12, 43, 75, 0.35);
+        }
+
+        .print-note {
+            display: none;
+            margin-top: 10px;
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #7c2d12;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 6px;
+            padding: 8px 10px;
+        }
+
+        /* ================= VISTA PREVIA EDITORIAL ================= */
+        .document-workspace {
+            flex: 1;
+            padding: 35px 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .sheet {
+            width: 215.9mm;
+            min-height: 279.4mm;
+            background: #ffffff;
+            padding: 16mm 18mm 18mm 18mm;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border-top: 5px solid var(--am-navy);
+        }
+
+        /* Marca de agua central corporativa */
+        .sheet-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-32deg);
+            font-family: 'Inter', sans-serif;
+            font-size: 62pt;
+            font-weight: 900;
+            color: rgba(12, 43, 75, 0.032);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+            letter-spacing: 4px;
+        }
+
+        /* Margen de Rúbrica Lateral */
+        .rubrica-margin {
+            position: absolute;
+            right: 5mm;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 9mm;
+            height: 55mm;
+            border: 1px dashed #cbd5e1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(248, 250, 252, 0.6);
+            z-index: 2;
+        }
+
+        .rubrica-margin span {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-family: 'Inter', sans-serif;
+            font-size: 6.5pt;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .sheet-body {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        /* Membrete Ejecutivo Superior */
+        .corp-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--am-navy);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        .corp-header::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1.5px;
+            background: var(--am-gold);
+        }
+
+        .corp-logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .am-emblem {
+            background: linear-gradient(180deg, #3a8ee6 0%, #1d70b8 100%);
+            color: #fff;
+            width: 52px;
+            height: 66px;
+            border-radius: 5px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(12, 43, 75, 0.2);
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            line-height: 1.05;
+            flex-shrink: 0;
+        }
+
+        .am-emblem svg {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 34px;
+            height: 36px;
+        }
+
+        .am-emblem .emblem-text {
+            font-size: 9.5px;
+            z-index: 2;
+        }
+
+        .corp-title-block {
+            text-align: right;
+            flex: 1;
+            padding-left: 15px;
+        }
+
+        .corp-title-block .doc-main-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5pt;
+            font-weight: 800;
+            color: var(--am-navy);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin: 0;
+            line-height: 1.25;
+        }
+
+        .corp-title-block .doc-sub-badges {
+            font-family: 'Inter', sans-serif;
+            font-size: 7.5pt;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 4px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Cuerpo Tipográfico Notarial */
+        .legal-prose {
+            font-family: 'Merriweather', 'Georgia', serif;
+            font-size: 9.3pt;
+            line-height: 1.48;
+            color: #111827;
+            text-align: justify;
+        }
+
+        .legal-prose p {
+            margin: 0 0 8px 0;
+        }
+
+        .section-banner {
+            font-family: 'Inter', sans-serif;
+            font-size: 9.5pt;
+            font-weight: 800;
+            color: #ffffff;
+            background: var(--am-navy);
+            padding: 4px 12px;
+            border-left: 4px solid var(--am-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 12px 0 8px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .sub-banner {
+            font-family: 'Inter', sans-serif;
+            font-size: 9pt;
+            font-weight: 800;
+            color: var(--am-navy);
+            border-bottom: 1.5px solid var(--am-blue);
+            padding-bottom: 2px;
+            margin: 10px 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .clause-tag {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            color: var(--am-navy);
+            text-transform: uppercase;
+        }
+
+        /* Resaltado de variables en vista previa */
+        .dyn {
+            font-weight: 700;
+            color: #0c2b4b;
+            background-color: #fef08a;
+            padding: 0 3px;
+            border-radius: 2px;
+        }
+
+        /* Cajas Ejecutivas y Tablas */
+        .summary-grid-box {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 12px;
+            margin: 8px 0 10px 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tech-card {
+            border: 1px solid var(--border-fine);
+            border-radius: 6px;
+            background: #f8fafc;
+            padding: 8px 12px;
+            font-size: 8.5pt;
+        }
+
+        .tech-card-title {
+            font-weight: 800;
+            color: var(--am-navy);
+            font-size: 8pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        .tech-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 2.5px 0;
+            border-bottom: 1px dotted #e2e8f0;
+        }
+
+        .tech-row:last-child {
+            border-bottom: none;
+        }
+
+        .exec-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Inter', sans-serif;
+            font-size: 8.5pt;
+            margin: 8px 0 12px 0;
+        }
+
+        .exec-table th {
+            background: var(--am-navy);
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 8px;
+            border: 1px solid var(--am-navy);
+            font-size: 8pt;
+            letter-spacing: 0.3px;
+        }
+
+        .exec-table td {
+            padding: 5.5px 8px;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            vertical-align: middle;
+        }
+
+        .exec-table tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        /* Recuadro Financiero Destacado (Cláusula Quinta) */
+        .price-highlight-box {
+            background: var(--am-light-blue);
+            border: 1px solid #93c5fd;
+            border-left: 5px solid var(--am-navy);
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin: 8px 0 10px 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 8.8pt;
+        }
+
+        .price-highlight-box .price-line {
+            margin-bottom: 5px;
+        }
+
+        .price-highlight-box .price-line:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Recuadro de Horarios */
+        .schedule-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border-fine);
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin: 6px 0 10px 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 8.5pt;
+        }
+
+        /* Listas Numeradas Legales */
+        .legal-list {
+            margin: 4px 0 8px 0;
+            padding-left: 18px;
+        }
+
+        .legal-list li {
+            margin-bottom: 4.5px;
+            padding-left: 4px;
+        }
+
+        .legal-list li::marker {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: var(--am-navy);
+        }
+
+        /* Bloques de Firma Ejecutivos */
+        .signatures-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 38px;
+            page-break-inside: avoid;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sig-card {
+            flex: 1;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 14px 12px 14px;
+            text-align: center;
+            background: #fcfdfe;
+        }
+
+        .sig-role {
+            font-size: 8.5pt;
+            font-weight: 800;
+            color: var(--am-navy);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 42px;
+        }
+
+        .sig-line {
+            border-top: 1.5px solid var(--am-navy);
+            padding-top: 6px;
+            font-size: 9pt;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .sig-caption {
+            font-size: 7.5pt;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Pie de Página Corporativo */
+        .corp-footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1.5px solid var(--am-navy);
+            padding-top: 6px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 7.8pt;
+            color: var(--text-muted);
+        }
+
+        .corp-footer .slogan-badge {
+            font-weight: 800;
+            color: var(--am-blue);
+            letter-spacing: 0.3px;
+        }
+
+        .corp-footer .folio-num {
+            font-weight: 700;
+            color: var(--am-navy);
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* Tarjetas para Garantías */
+        .guarantees-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .guarantee-item {
+            border-left: 3px solid var(--am-blue);
+            background: #f8fafc;
+            padding: 5px 10px;
+            border-radius: 0 4px 4px 0;
+            font-size: 8.8pt;
+            line-height: 1.38;
+        }
+
+        .guarantee-item strong {
+            font-family: 'Inter', sans-serif;
+            color: var(--am-navy);
+            text-transform: uppercase;
+            font-size: 8.5pt;
+        }
+
+        /* ================= AJUSTE MÓVIL (VISTA EN TELÉFONO) ================= */
+        .sidebar-form input,
+        .sidebar-form select {
+            min-height: 38px;
+        }
+
+        @media screen and (max-width: 900px) {
+            .app-layout {
+                flex-direction: column;
+            }
+            .sidebar-form {
+                width: 100%;
+                max-height: none;
+                position: static;
+                border-right: none;
+                border-bottom: 1px solid var(--border-fine);
+                padding: 16px 14px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+            }
+            .document-workspace {
+                padding: 18px 8px 30px;
+                gap: 20px;
+            }
+            .sheet {
+                width: 100%;
+                min-height: 0;
+                padding: 22px 15px 26px;
+            }
+            .sheet-watermark {
+                font-size: 26pt;
+            }
+            .rubrica-margin {
+                display: none;
+            }
+            .summary-grid-box,
+            .schedule-box {
+                grid-template-columns: 1fr;
+            }
+            .signatures-grid {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .corp-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .corp-title-block {
+                text-align: left;
+                padding-left: 0;
+            }
+            .corp-footer {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+        }
+
+        /* ================= CONFIGURACIÓN DE IMPRESIÓN EXACTA ================= */
+        @page {
+            size: letter portrait;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .sidebar-form {
+                display: none !important;
+            }
+            .document-workspace {
+                padding: 0;
+                gap: 0;
+                display: block;
+            }
+            .sheet {
+                width: 215.9mm;
+                height: 279.4mm;
+                box-shadow: none;
+                margin: 0;
+                padding: 14mm 18mm 14mm 16mm;
+                page-break-after: always;
+                break-after: page;
+            }
+            .sheet:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            .dyn {
+                background-color: transparent !important;
+                padding: 0;
+                color: inherit;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-layout">
+    <!-- ==================== PANEL IZQUIERDO: FORMULARIO ==================== -->
+    <aside class="sidebar-form">
+        <div class="brand-banner">
+            <div class="mini-logo">
+                <svg viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="4"><polyline points="42,4 12,30 34,30 34,46 46,46"/></svg>
+                <span>AM<br>Bienes<br>Raíces</span>
+            </div>
+            <div>
+                <h1>AM Bienes Raíces</h1>
+                <p>Edición Corporativa de Contratos de Exclusiva</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 1 -->
+        <div class="form-card">
+            <h3>1. Partes Contratantes</h3>
+            <div class="input-group">
+                <label>Prefijo y Nombre del Propietario (En texto legal)</label>
+                <input type="text" id="in_propietario" value="EL C. NOMBRE COMPLETO DEL PROPIETARIO" oninput="syncAll()">
+            </div>
+            <div class="input-group">
+                <label>Nombre para Firmas y Anexos (Sin prefijo)</label>
+                <input type="text" id="in_propietario_firma" value="NOMBRE COMPLETO DEL PROPIETARIO" oninput="syncAll()">
+            </div>
+            <div class="input-group">
+                <label>INE / Clave de Elector</label>
+                <input type="text" id="in_ine" value="*************" oninput="syncAll()">
+            </div>
+            <div class="input-group">
+                <label>Domicilio Actual del Propietario (Notificaciones)</label>
+                <textarea id="in_dom_prop" oninput="syncAll()">**SU DOMICILIO ACTUAL**</textarea>
+            </div>
+            <div class="input-group">
+                <label>Teléfono del Propietario</label>
+                <input type="text" id="in_tel_prop" value="+52 55 **** ****" oninput="syncAll()">
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Promotor / Gerente</label>
+                    <input type="text" id="in_promotor" value="ERNESTO CHIÑAS CASTILLO" oninput="syncAll()">
+                </div>
+                <div class="input-group">
+                    <label>Celular Promotor</label>
+                    <input type="text" id="in_tel_promotor" value="5575456119" oninput="syncAll()">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Domicilio del Promotor</label>
+                <textarea id="in_dom_promotor" oninput="syncAll()">AV. CIRCUITO INTERIOR NUM. 3088, COL. PEÑÓN DE LOS BAÑOS, ALC VENUSTIANO CARRANZA, CIUDAD DE MÉXICO</textarea>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2 -->
+        <div class="form-card">
+            <h3>2. Inmueble y Antecedentes</h3>
+            <div class="input-group">
+                <label>Ubicación Completa del Inmueble</label>
+                <textarea id="in_ubicacion" oninput="syncAll()">CALLE Y NÚMERO, COLONIA, C.P. 00000, ALCALDÍA O MUNICIPIO, CIUDAD DE MÉXICO</textarea>
+            </div>
+            <div class="input-group">
+                <label>Datos de la Escritura Pública</label>
+                <input type="text" id="in_escritura" value='"DATOS DE SU ESCRITURA"' oninput="syncAll()">
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Sup. Terreno (m²)</label>
+                    <input type="text" id="in_terreno" value="96.00" oninput="syncAll()">
+                </div>
+                <div class="input-group">
+                    <label>Sup. Construcción (m²)</label>
+                    <input type="text" id="in_construccion" value="96.00" oninput="syncAll()">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Número de Boleta Predial</label>
+                <input type="text" id="in_predial_num" value="************" oninput="syncAll()">
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3 -->
+        <div class="form-card">
+            <h3>3. Dictamen de Adeudos</h3>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Agua</label>
+                    <select id="in_ad_agua" onchange="syncAll()">
+                        <option value="NO CUENTA CON ADEUDOS" selected>NO CUENTA CON ADEUDOS</option>
+                        <option value="SI CUENTA CON ADEUDOS">SI CUENTA CON ADEUDOS</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Predial</label>
+                    <select id="in_ad_predial" onchange="syncAll()">
+                        <option value="NO CUENTA CON ADEUDOS" selected>NO CUENTA CON ADEUDOS</option>
+                        <option value="SI CUENTA CON ADEUDOS">SI CUENTA CON ADEUDOS</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Luz</label>
+                    <select id="in_ad_luz" onchange="syncAll()">
+                        <option value="NO CUENTA CON ADEUDOS" selected>NO CUENTA CON ADEUDOS</option>
+                        <option value="SI CUENTA CON ADEUDOS">SI CUENTA CON ADEUDOS</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Hipoteca</label>
+                    <select id="in_ad_hipoteca" onchange="syncAll()">
+                        <option value="NO CUENTA CON ADEUDOS">NO CUENTA CON ADEUDOS</option>
+                        <option value="SI CUENTA CON ADEUDOS" selected>SI CUENTA CON ADEUDOS</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Embargo</label>
+                <select id="in_ad_embargo" onchange="syncAll()">
+                    <option value="NO CUENTA CON ADEUDOS" selected>NO CUENTA CON ADEUDOS</option>
+                    <option value="SI CUENTA CON ADEUDOS">SI CUENTA CON ADEUDOS</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4 -->
+        <div class="form-card">
+            <h3>
+                <span>4. Precios y Condiciones</span>
+                <span class="auto-badge">Letra Automática</span>
+            </h3>
+            <div class="input-group">
+                <label>Precio de Promoción ($ MXN)</label>
+                <input type="text" id="in_precio_prom" value="2,800,000" oninput="updatePriceWords('prom')">
+            </div>
+            <div class="input-group">
+                <label>Precio de Promoción con Letra (Editable)</label>
+                <input type="text" id="in_precio_prom_letra" value="DOS MILLONES OCHOCIENTOS MIL PESOS M.N. 00/100" oninput="syncAll()">
+            </div>
+            <div class="input-group">
+                <label>Precio de Venta Final ($ MXN)</label>
+                <input type="text" id="in_precio_venta" value="2,700,000" oninput="updatePriceWords('venta')">
+            </div>
+            <div class="input-group">
+                <label>Precio de Venta con Letra (Editable)</label>
+                <input type="text" id="in_precio_venta_letra" value="DOS MILLONES SETECIENTOS MIL PESOS M.N. 00/100" oninput="syncAll()">
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Vigencia (Días Hábiles)</label>
+                    <input type="text" id="in_vigencia" value="90" oninput="syncAll()">
+                </div>
+                <div class="input-group">
+                    <label>Comisión (%) + IVA</label>
+                    <input type="text" id="in_comision" value="5" oninput="syncAll()">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Horario Muestreo 1 (Días / Horas)</label>
+                <div class="grid-2">
+                    <input type="text" id="in_m1_dias" placeholder="Ej. LUN A VIE" value="LUNES A VIERNES" oninput="syncAll()">
+                    <input type="text" id="in_m1_hrs" value="00:00 HRS A LAS 00:00 HRS." oninput="syncAll()">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Horario Muestreo 2 (Días / Horas)</label>
+                <div class="grid-2">
+                    <input type="text" id="in_m2_dias" placeholder="Ej. SÁB Y DOM" value="SÁBADO Y DOMINGO" oninput="syncAll()">
+                    <input type="text" id="in_m2_hrs" value="00:00 HRS A LAS 00:00 HRS." oninput="syncAll()">
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5 -->
+        <div class="form-card">
+            <h3>5. Jurisdicción, Fechas y Llaves</h3>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Jurisdicción Civil</label>
+                    <input type="text" id="in_jurisdiccion" value="ESTADO DE MÉXICO" oninput="syncAll()">
+                </div>
+                <div class="input-group">
+                    <label>Lugar de Firma</label>
+                    <input type="text" id="in_lugar_firma" value="CIUDAD DE MÉXICO" oninput="syncAll()">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Fecha de Firma</label>
+                    <input type="text" id="in_fecha_contrato" value="** DE OCTUBRE DE 2026" oninput="syncAll()">
+                </div>
+                <div class="input-group">
+                    <label>Inicio de Promoción</label>
+                    <input type="text" id="in_fecha_inicio" value="** DE OCTUBRE DE 2026" oninput="syncAll()">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Datos del Recibo de Llaves</label>
+                <select id="in_sync_llaves" onchange="toggleLlavesMode()">
+                    <option value="si" selected>Sincronizar automáticamente con el contrato</option>
+                    <option value="no">Capturar dirección/propietario distinto en llaves</option>
+                </select>
+            </div>
+            <div id="manual_llaves_box" style="display:none;">
+                <div class="input-group">
+                    <label>Ubicación en Recibo de Llaves</label>
+                    <textarea id="in_llaves_ubicacion" oninput="syncAll()">CALLE Y NÚMERO, COLONIA, C.P. 00000, MUNICIPIO, ESTADO DE MÉXICO</textarea>
+                </div>
+                <div class="input-group">
+                    <label>Propietarios en Recibo de Llaves</label>
+                    <input type="text" id="in_llaves_prop" value="NOMBRE DEL PROPIETARIO" oninput="syncAll()">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-action" onclick="imprimirContrato()">🖨️ Imprimir / Exportar PDF Corporativo</button>
+        <div class="print-note" id="aviso-impresion">Si no se abrió la ventana de impresión, abre esta página directamente en tu navegador y vuelve a pulsar el botón: ahí podrás imprimir o guardar el contrato como PDF.</div>
+    </aside>
+
+    <!-- ==================== PANEL DERECHO: DOCUMENTO ==================== -->
+    <main class="document-workspace">
+
+        <!-- ==================== PÁGINA 1 ==================== -->
+        <section class="sheet">
+            <div class="sheet-watermark">AM BIENES RAÍCES</div>
+            <div class="rubrica-margin"><span>RÚBRICA / ANTEFIRMA</span></div>
+
+            <div class="sheet-body">
+                <header class="corp-header">
+                    <div class="corp-logo-box">
+                        <div class="am-emblem">
+                            <svg viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="4"><polyline points="42,4 12,30 34,30 34,46 46,46"/></svg>
+                            <div class="emblem-text">AM<br>Bienes<br>Raíces</div>
+                        </div>
+                    </div>
+                    <div class="corp-title-block">
+                        <h2 class="doc-main-title">Contrato de Comisión Mercantil de Mediación<br>y Venta Inmobiliaria</h2>
+                        <div class="doc-sub-badges">SEP-CONOCER EC0110.01 / EC0277 / EC0903 &bull; AMPI REG. CPIC-10-921 &bull; CIPS NAR &bull; INADEJ</div>
+                    </div>
+                </header>
+
+                <div class="legal-prose">
+                    <p><strong>CONTRATO DE COMISIÓN MERCANTIL DE MEDIACIÓN Y VENTA INMOBILIARIO</strong> QUE CELEBRAN POR UNA PARTE <span class="dyn out_propietario"></span> A QUIEN EN LO SUCESIVO SE LE DENOMINARÁ <strong>"EL PROPIETARIO"</strong>; Y POR OTRA PARTE, <span class="dyn out_promotor"></span> A QUIEN EN LO SUCESIVO SE LE DENOMINARÁ <strong>"EL PROMOTOR"</strong>, CONFORME AL TENOR DE LAS SIGUIENTES DECLARACIONES Y CLÁUSULAS.</p>
+
+                    <div class="section-banner">Antecedentes</div>
+
+                    <p>EL INMUEBLE MATERIA DE ESTE CONTRATO DERIVA DE UNA ESCRITURA <span class="dyn out_escritura"></span> QUE CONTIENE QUE <span class="dyn out_propietario"></span> ES PROPIETARIA(O) DEL INMUEBLE MATERIA DE ESTE CONTRATO Y SE IDENTIFICA CON EL INE NÚMERO / CLAVE DE ELECTOR: <span class="dyn out_ine"></span>.</p>
+
+                    <!-- Bloques Ejecutivos de Superficie y Adeudos -->
+                    <div class="summary-grid-box">
+                        <div class="tech-card">
+                            <div class="tech-card-title">Ficha Catastral y Superficies</div>
+                            <div class="tech-row"><span>Superficie de Terreno:</span><strong><span class="dyn out_terreno"></span> M²</strong></div>
+                            <div class="tech-row"><span>Superficie de Construcción:</span><strong><span class="dyn out_construccion"></span> M²</strong></div>
+                            <div class="tech-row"><span>Cuenta / Boleta Predial:</span><strong><span class="dyn out_predial_num"></span></strong></div>
+                        </div>
+
+                        <div class="tech-card">
+                            <div class="tech-card-title">Reporte de Adeudos del Inmueble</div>
+                            <div class="tech-row"><span>AGUA:</span><strong><span class="dyn out_ad_agua"></span></strong></div>
+                            <div class="tech-row"><span>PREDIAL:</span><strong><span class="dyn out_ad_predial"></span></strong></div>
+                            <div class="tech-row"><span>LUZ:</span><strong><span class="dyn out_ad_luz"></span></strong></div>
+                            <div class="tech-row"><span>HIPOTECA:</span><strong><span class="dyn out_ad_hipoteca"></span></strong></div>
+                            <div class="tech-row"><span>EMBARGO:</span><strong><span class="dyn out_ad_embargo"></span></strong></div>
+                        </div>
+                    </div>
+
+                    <p>MISMOS QUE MANIFIESTA <strong>"EL PROPIETARIO"</strong> CUBRIR COMPLETAMENTE Y EN EL CASO DEBIDO CANCELAR LA HIPOTECA O EMBARGO PREVIO A LLEVAR A CABO LA ESCRITURA DE COMPRAVENTA CON EL COMPRADOR.</p>
+
+                    <div class="section-banner">Declaraciones</div>
+
+                    <div class="sub-banner">I. Declara "El Propietario":</div>
+
+                    <p>QUE SU DOMICILIO PARA OÍR Y RECIBIR CUALQUIER TIPO DE NOTIFICACIÓN SE ENCUENTRA EN: <span class="dyn out_dom_prop"></span>, Y SU NÚMERO TELEFÓNICO DE CONTACTO ES: <span class="dyn out_tel_prop"></span>.</p>
+
+                    <p>QUE ES PROPIETARIO VIRTUAL Y MATERIAL DEL INMUEBLE UBICADO EN: <span class="dyn out_ubicacion"></span>; EN LO SUCESIVO <strong>"EL INMUEBLE"</strong>, Y LO ACREDITA CON LA ESCRITURA PÚBLICA ANTES DESCRITA LA CUAL PONE A DISPOSICIÓN PARA QUE <strong>"EL PROMOTOR"</strong> LO PROMOCIONE Y LO VENDA, COMPLETO EN TODAS SUS PARTES Y CON TODO LO QUE DE HECHO Y POR DERECHO LE CORRESPONDE.</p>
+
+                    <p>QUE EL INMUEBLE SE ENCUENTRA SIN RESERVA DE DOMINIO NI POSESIÓN, QUE NO TIENE ADEUDOS (QUE NO HAYAN SIDO MANIFESTADOS EN LOS ANTECEDENTES DE ESTE CONTRATO), GRAVÁMENES, EMBARGOS NI IMPEDIMENTOS LEGALES PARA SER VENDIDO POR <strong>"EL PROMOTOR"</strong>.</p>
+
+                    <ol class="legal-list">
+                        <li>QUE CELEBRA ESTE CONTRATO CON EL OBJETO DE COMISIONAR A <strong>"EL PROMOTOR"</strong> PARA PROMOVER Y VENDER EL INMUEBLE MENCIONADO EN LA DECLARACIÓN DE <strong>"EL PROPIETARIO"</strong>.</li>
+                        <li><strong>"EL PROPIETARIO"</strong> SE RESPONSABILIZA COMPLETAMENTE POR LA DOCUMENTACIÓN QUE PRESENTA PARA REALIZAR LOS TRÁMITES DE PROMOCIÓN Y VENTA INMOBILIARIA.</li>
+                        <li><strong>"EL PROPIETARIO"</strong> MANIFIESTA QUE EL INMUEBLE HA SIDO USADO Y SERÁ USADO PARA FINES LÍCITOS Y QUE AUTORIZA EL ACCESO A <strong>"EL PROMOTOR"</strong> PARA REALIZAR LOS TRABAJOS PROPIOS DE SU GESTIÓN A FIN DE VENDER EL INMUEBLE.</li>
+                        <li><strong>"EL PROPIETARIO"</strong> MANIFIESTA HABER ADQUIRIDO EL INMUEBLE PARA FINES LÍCITOS CON DINERO DE SU PROPIO PECULIO Y QUE AL ADQUIRIRLO PAGÓ LOS IMPUESTOS Y DERECHOS CORRESPONDIENTES PARA ACREDITARSE COMO TITULAR, Y QUE AL TENER EL USO Y GOCE DEL INMUEBLE NO SE HA GENERADO DINERO O BIENES DE MODO ILÍCITO.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <footer class="corp-footer">
+                <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
+                <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
+                <span class="folio-num">Página 1 de 7</span>
+            </footer>
+        </section>
+
+        <!-- ==================== PÁGINA 2 ==================== -->
+        <section class="sheet">
+            <div class="sheet-watermark">AM BIENES RAÍCES</div>
+            <div class="rubrica-margin"><span>RÚBRICA / ANTEFIRMA</span></div>
+
+            <div class="sheet-body">
+                <header class="corp-header">
+                    <div class="corp-logo-box">
+                        <div class="am-emblem">
+                            <svg viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="4"><polyline points="42,4 12,30 34,30 34,46 46,46"/></svg>
+                            <div class="emblem-text">AM<br>Bienes<br>Raíces</div>
+                        </div>
+                    </div>
+                    <div class="corp-title-block">
+                        <h2 class="doc-main-title">Contrato de Comisión Mercantil de Mediación<br>y Venta Inmobiliaria</h2>
+                        <div class="doc-sub-badges">DECLARACIONES DEL PROMOTOR Y CLÁUSULAS OPERATIVAS</div>
+                    </div>
+                </header>
+
+                <div class="legal-prose">
+                    <div class="sub-banner">II. Declara "El Promotor":</div>
+
+                    <ol class="legal-list">
+                        <li>QUE ES UNA PERSONA FÍSICA CON PLENA CAPACIDAD LEGAL Y EMPRESARIAL PARA CONTRATAR Y OBLIGARSE.</li>
+                        <li>QUE OPERA CON BASE EN LOS ESTÁNDARES DE COMPETENCIA DE LAS CERTIFICACIONES FEDERALES DE LA SECRETARÍA DE EDUCACIÓN PÚBLICA DEL ORGANISMO "CONOCER": <strong>EC0110.01</strong> COMERCIALIZACIÓN DE INMUEBLES, <strong>EC0277</strong> COMERCIALIZACIÓN DE INMUEBLES EN ZONAS TURÍSTICAS, <strong>EC0903</strong> PROMOCIÓN ESPECIALIZADA PARA PRODUCTOS DE CRÉDITO INFONAVIT; Y TAMBIÉN PARA EL TRATO CON EMPRESAS Y CLIENTES EXTRANJEROS CUENTA CON LA <strong>CIPS DESIGNATION</strong> DE LA NATIONAL ASSOCIATION OF REALTORS.</li>
+                        <li>QUE EL PROMOTOR ES INMOBILIARIO CERTIFICADO POR LA ASOCIACIÓN MEXICANA DE PROFESIONALES INMOBILIARIOS (AMPI) Y QUE SE CONDUCE BAJO EL CÓDIGO DE ÉTICA DE ESTA INSTITUCIÓN Y CUENTA CON CERTIFICACIÓN REG. NO. <strong>CPIC-10-921</strong>.</li>
+                        <li>QUE EL AVALÚO PRACTICADO PARA LA VENTA DEL INMUEBLE CUENTA CON EL RESPALDO DEL PERITO VALUADOR DE BIENES INMUEBLES, <strong>INADEJ IND990305-4G50013</strong>.</li>
+                        <li>QUE CUENTA CON LOS RECURSOS TÉCNICOS, HUMANOS Y MATERIALES PARA REALIZAR LA LABOR DE PROMOCIÓN Y VENTA INMOBILIARIA PARA LA QUE ES CONTRATADO.</li>
+                        <li>QUE SU DOMICILIO PARA EFECTOS DE ESTE CONTRATO SE ENCUENTRA EN: <span class="dyn out_dom_promotor"></span>.</li>
+                        <li>QUE ACEPTA SER COMISIONADO PARA LA PROMOCIÓN Y VENTA DEL INMUEBLE MATERIA DE ESTE CONTRATO.</li>
+                        <li>QUE COMO OCUPACIÓN ORDINARIA DESARROLLA LA PRESTACIÓN DE SERVICIOS DE INTERMEDIACIÓN PARA LA COMPRAVENTA DE INMUEBLES, INCLUYENDO AQUELLOS DESTINADOS PARA CASA HABITACIÓN A FAVOR DE TERCEROS, CON EL FIN DE PONER EN CONTACTO LA OFERTA Y LA DEMANDA DE DICHOS INMUEBLES PARA MATERIALIZAR LA COMPRAVENTA DE LOS MISMOS.</li>
+                    </ol>
+
+                    <div class="section-banner">Cláusulas</div>
+
+                    <p><span class="clause-tag">PRIMERA. OBJETO Y ALCANCE DE LA COMISIÓN.-</span> <strong>"EL PROPIETARIO"</strong> AUTORIZA Y COMISIONA A <strong>"EL PROMOTOR"</strong> CON EL OBJETO DE REALIZAR LAS ACTIVIDADES QUE SE MENCIONAN A CONTINUACIÓN:</p>
+
+                    <ol class="legal-list">
+                        <li>PROMOVER PARA VENTA DE MANERA EXCLUSIVA EL INMUEBLE MENCIONADO EN LA SEGUNDA DECLARACIÓN DEL PROPIETARIO POR <span class="dyn out_vigencia"></span> DÍAS HÁBILES A PARTIR DE LA PRESENTE FECHA.</li>
+                        <li><strong>"EL PROMOTOR"</strong> MOSTRARÁ EL INMUEBLE A CADA UNO DE LOS COMPRADORES Y LES PROPORCIONARÁ LA DOCUMENTACIÓN EN COPIAS QUE REQUIERAN PARA CONOCER LA SITUACIÓN JURÍDICA DEL INMUEBLE.</li>
+                        <li><strong>"EL PROMOTOR"</strong> PROMOVERÁ EL INMUEBLE CON LAS SIGUIENTES HERRAMIENTAS PUBLICITARIAS: PUBLICIDAD WEB QUE INCLUYE ANUNCIOS EN LA PÁGINA <strong>WWW.AMBIENESRAICES.COM.MX</strong> ASÍ COMO OTRAS PÁGINAS DONDE SE ANUNCIAN INMUEBLES; PUBLICIDAD DE CALLE QUE PUEDE INCLUIR GALLARDETES, SEÑALAMIENTOS DE VENTA Y VOLANTES; OTRAS INMOBILIARIAS, DONDE LA INFORMACIÓN DEL INMUEBLE TENDRÁ ACCESO A CLIENTES DE OTRAS INMOBILIARIAS SIN QUE ESTO TENGA UN COSTO EXTRA PARA EL PROPIETARIO; Y PROMOCIÓN A CLIENTES EN BASE DE DATOS DE AM BIENES RAÍCES.</li>
+                        <li>SELECCIONAR AL COMPRADOR DEL INMUEBLE Y NEGOCIAR EL PROCESO Y LOS MONTOS DE LA COMPRAVENTA.</li>
+                        <li>RECIBIR EL ENGANCHE O APARTADO PARA LA COMPRA DEL INMUEBLE (MÁXIMO EL 10%; EN CASO DE RECIBIR UNA CANTIDAD MAYOR, <strong>"EL PROPIETARIO"</strong> SERÁ NOTIFICADO CON ANTICIPACIÓN).</li>
+                        <li>REALIZAR EL CONTRATO DE COMPRAVENTA DEL INMUEBLE.</li>
+                        <li>DAR SEGUIMIENTO AL CONTRATO DE COMPRAVENTA HASTA EL PERFECCIONAMIENTO DE LA MISMA ANTE NOTARIO PÚBLICO.</li>
+                        <li><strong>"EL PROMOTOR"</strong> INFORMARÁ A <strong>"EL PROPIETARIO"</strong> EL ESTADO QUE GUARDE SU LABOR CUANTAS VECES LE SEA REQUERIDO PARA ELLO.</li>
+                    </ol>
+
+                    <p><span class="clause-tag">SEGUNDA. MUESTREO Y OBLIGACIONES DE ACCESO.-</span> <strong>"EL PROPIETARIO"</strong> PERMITIRÁ MOSTRAR EL INMUEBLE POR <strong>"EL PROMOTOR"</strong> O SU PERSONAL A LOS POSIBLES COMPRADORES Y NO PODRÁ TENER CONTACTO DE NINGÚN MODO, YA SEA PERSONAL O POR UN TERCERO, CON LOS POSIBLES COMPRADORES HASTA QUE <strong>"EL PROMOTOR"</strong> LO INDIQUE.</p>
+
+                    <div class="schedule-box">
+                        <div><strong>HORARIO DE MUESTREO 1:</strong><br>DÍAS <span class="dyn out_m1_dias"></span> DE LAS <span class="dyn out_m1_hrs"></span></div>
+                        <div><strong>HORARIO DE MUESTREO 2:</strong><br>DÍAS <span class="dyn out_m2_dias"></span> DE LAS <span class="dyn out_m2_hrs"></span></div>
+                    </div>
+
+                    <p><strong>"EL PROPIETARIO"</strong> SE OBLIGA A TRAVÉS DE SÍ O DE TERCEROS A ESTAR PRESENTE MIENTRAS <strong>"EL PROMOTOR"</strong> O SU PERSONAL MUESTRA EL INMUEBLE, O A OTORGAR LLAVES PARA EL ACCESO AL INMUEBLE. <strong>LLAVES DEL INMUEBLE:</strong> EN CASO QUE EL PROPIETARIO PROPORCIONASE LLAVES DEL INMUEBLE, <strong>"EL PROMOTOR"</strong> Y SU PERSONAL SE COMPROMETEN A HACER USO DEL INMUEBLE SÓLO PARA LA PROMOCIÓN INMOBILIARIA PARA LA QUE ES CONTRATADO.</p>
+                </div>
+            </div>
+
+            <footer class="corp-footer">
+                <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
+                <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
+                <span class="folio-num">Página 2 de 7</span>
+            </footer>
+        </section>
+
+        <!-- ==================== PÁGINA 3 ==================== -->
+        <section class="sheet">
+            <div class="sheet-watermark">AM BIENES RAÍCES</div>
+            <div class="rubrica-margin"><span>RÚBRICA / ANTEFIRMA</span></div>
+
+            <div class="sheet-body">
+                <header class="corp-header">
+                    <div class="corp-logo-box">
+                        <div class="am-emblem">
+                            <svg viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="4"><polyline points="42,4 12,30 34,30 34,46 46,46"/></svg>
+                            <div class="emblem-text">AM<br>Bienes<br>Raíces</div>
+                        </div>
+                    </div>
+                    <div class="corp-title-block">
+                        <h2 class="doc-main-title">Contrato de Comisión Mercantil de Mediación<br>y Venta Inmobiliaria</h2>
+                        <div class="doc-sub-badges">CONDICIONES ECONÓMICAS, EXCLUSIVIDAD Y PENALIZACIONES</div>
+                    </div>
+                </header>
+
+                <div class="legal-prose">
+                    <p><strong>"EL PROPIETARIO"</strong> SE OBLIGA A MANTENER EL INMUEBLE EN CONDICIONES DE LIMPIEZA, HIGIENE Y SEGURIDAD, Y AL CORRIENTE DE CONTRIBUCIONES FISCALES, PAGO DE SERVICIOS Y DEMÁS OBLIGACIONES QUE SE GENEREN EN RELACIÓN CON EL MISMO; TAMBIÉN SE OBLIGA A NO CELEBRAR ACTO ALGUNO POR EL CUAL TRANSMITA EL (USO Y GOCE / PROPIEDAD) DEL INMUEBLE CON NINGÚN (POSIBLE ARRENDATARIO / POSIBLE COMPRADOR) DE MANERA DIRECTA O INDIRECTAMENTE, NI MEDIANTE LA INTERMEDIACIÓN DE UN TERCERO, SIN LA INTERVENCIÓN DE <strong>"EL PROMOTOR"</strong> DURANTE LA VIGENCIA DE ESTE CONTRATO. <strong>"EL PROPIETARIO"</strong> SE OBLIGA A MANTENER EL LIBRE ACCESO Y QUE DENTRO DEL INMUEBLE NO INTERFIERAN TERCEROS CON EL TRABAJO DE <strong>"EL PROMOTOR"</strong>.</p>
+
+                    <p><span class="clause-tag">TERCERA. PROPIEDAD INTELECTUAL Y MEDIOS PUBLICITARIOS.-</span> <strong>"EL PROMOTOR"</strong> SE RESERVA LOS DERECHOS Y EL USO DE LA MARCA REGISTRADA <strong>AM BIENES RAÍCES</strong>, LOS SLOGAN O AVISOS COMERCIALES "VENDEMOS TU CASA GARANTIZADO CON CONTRATO", "VENDEMOS TU CASA EN 90 DÍAS", "VENDEMOS TU CASA SERVICIOS GARANTIZADOS" Y LAS PÁGINAS WEB AMBIENESRAICES.COM.MX Y VENDEMOSTUCASAEN90DIAS.COM; TODOS LOS ANUNCIOS FÍSICOS Y DIGITALES QUE CONTENGAN ESTA INFORMACIÓN O LOS NÚMEROS TELEFÓNICOS 5575456119, 5510576168 Y 5524858635 SON PROPIEDAD DE <strong>"EL PROMOTOR"</strong>, POR LO QUE CUALQUIER DAÑO, MODIFICACIÓN, DISTORSIÓN, REUBICACIÓN, OBSTRUCCIÓN Y MANIPULACIÓN APLICARÁ LA PENALIZACIÓN POR INCUMPLIMIENTO DE ESTE CONTRATO.</p>
+
+                    <p><span class="clause-tag">CUARTA. FACILIDADES, DOCUMENTOS Y NO COMPETENCIA.-</span> <strong>"EL PROPIETARIO"</strong> PROPORCIONARÁ COPIAS DE TODA LA DOCUMENTACIÓN DEL INMUEBLE PARA UNA ÁGIL PROMOCIÓN Y VENTA (AVALÚOS, BOLETAS PREDIALES, RECIBOS DE IMPUESTOS, ESCRITURAS O TÍTULO DE PROPIEDAD, ACTAS, IDENTIFICACIONES, ETC.). <strong>"EL PROMOTOR"</strong> USARÁ DICHAS COPIAS SÓLO PARA TRÁMITES DE PROMOCIÓN Y VENTA INMOBILIARIA. Y AL MOMENTO EN QUE EL NOTARIO QUIEN LLEVE A CABO LAS GESTIONES DE COMPRAVENTA LO SOLICITE, EL PROPIETARIO ENTREGARÁ AL NOTARIO LA DOCUMENTACIÓN EN ORIGINAL.</p>
+
+                    <p><strong>NO COMPETENCIA:</strong> <strong>"EL PROPIETARIO"</strong> NO PODRÁ REALIZAR ACUERDO O CONTRATO ALGUNO CON CUALQUIER COMPRADOR TRAÍDO POR <strong>"EL PROMOTOR"</strong> SIN EL CONSENTIMIENTO POR ESCRITO DE <strong>"EL PROMOTOR"</strong> DURANTE LA VIGENCIA DEL PRESENTE CONTRATO Y AÚN 60 DÍAS POSTERIORES A ÉSTE; INCLUSIVE DENTRO DE ESTE PERIODO SI ALGUNO DE LOS COMPRADORES TRAÍDOS POR <strong>"EL PROMOTOR"</strong> REALIZA UN OFRECIMIENTO EN ALGUNO DE LOS PRECIOS MENCIONADOS EN LA CLÁUSULA QUINTA DE ESTE CONTRATO, <strong>"EL PROPIETARIO"</strong> SE OBLIGA A LLEVAR A CABO LA VENTA DEL INMUEBLE.</p>
+
+                    <p><span class="clause-tag">QUINTA. PRECIO DE PROMOCIÓN Y VENTA.-</span> <strong>"EL PROPIETARIO"</strong> FIJA COMO VALORES OFICIALES PARA LA OPERACIÓN DE SU INMUEBLE LAS SIGUIENTES CANTIDADES:</p>
+
+                    <div class="price-highlight-box">
+                        <div class="price-line"><strong>PRECIO DE PROMOCIÓN:</strong> $<span class="dyn out_precio_prom"></span> (<span class="dyn out_precio_prom_letra"></span>), CANTIDAD SUJETA A DESCUENTO COMO INCENTIVO DE COMPRA DE COMÚN ACUERDO ENTRE LAS PARTES.</div>
+                        <div class="price-line"><strong>PRECIO DE VENTA PACTADO:</strong> $<span class="dyn out_precio_venta"></span> (<span class="dyn out_precio_venta_letra"></span>).</div>
+                    </div>
+
+                    <p>EL CIERRE DE LA NEGOCIACIÓN ES A VALOR LLENO, POR LO QUE AL CUBRIR EL COMPRADOR EL MONTO DE VENTA, <strong>"EL PROPIETARIO"</strong> AUTORIZA INICIAR LA COMPRAVENTA CON EL ENGANCHE O APARTADO CORRESPONDIENTE.</p>
+
+                    <p><span class="clause-tag">SEXTA. PENA CONVENCIONAL PARA "EL PROPIETARIO".-</span> QUEDAN CONVENIDOS QUE EN CASO QUE <strong>"EL PROPIETARIO"</strong> DURANTE LA VIGENCIA DE ESTE CONTRATO: ELEVARA EL PRECIO DEL INMUEBLE PARA SU VENTA, CANCELE UNILATERALMENTE ESTE CONTRATO, INTERVENGA EN LA PROMOCIÓN O NEGOCIACIÓN DIRECTA O INDIRECTAMENTE CON EL COMPRADOR, IMPIDA O LIMITE MOSTRAR EL INMUEBLE, RETENGA LA DOCUMENTACIÓN QUE PERMITA LA VENTA, VENDIERA EL INMUEBLE POR SU CUENTA, SE ABSTUVIESE DE VENDER O NO SE LLEVARA A CABO LA COMPRAVENTA POR CAUSAS IMPUTABLES A <strong>"EL PROPIETARIO"</strong>, POR IRREGULARIDADES EN LA DOCUMENTACIÓN O INCUMPLIMIENTO, DESISTIMIENTO O RESCISIÓN DE UNA O MÁS CLÁUSULAS DE ESTE CONTRATO, PAGARÁ A <strong>"EL PROMOTOR"</strong> POR CONCEPTO DE PENALIZACIÓN EL <span class="dyn out_comision"></span>% DEL PRECIO DE PROMOCIÓN (FIJADO POR EL MISMO EN LA CLÁUSULA QUINTA DE ESTE DOCUMENTO) PAGADERO INCONDICIONALMENTE AL CASO DE INCUMPLIMIENTO A LA VIGENCIA DEL PRESENTE CONTRATO.</p>
+
+                    <p><span class="clause-tag">SÉPTIMA. COMISIÓN MERCANTIL Y DEVENGAMIENTO.-</span> <strong>"EL PROPIETARIO"</strong> PAGARÁ A <strong>"EL PROMOTOR"</strong> POR CONCEPTO DE COMISIÓN EL <span class="dyn out_comision"></span>% DEL PRECIO DE VENTA DEL INMUEBLE, MÁS IVA. <strong>"EL PROPIETARIO"</strong> PAGARÁ LA COMISIÓN EN LA FECHA EN QUE SE INICIE LA COMPRAVENTA CON EL COMPRADOR AL CELEBRAR EL CONTRATO DE COMPRAVENTA O AL RECIBIR <strong>"EL PROMOTOR"</strong> EL ENGANCHE O APARTADO DE PARTE DEL COMPRADOR, CON LA FORMA DE PAGO QUE A <strong>"EL PROMOTOR"</strong> CONVENGA EN EL DOMICILIO DEL PROMOTOR. EN CASO DE FALTA DE PAGO DE COMISIÓN, <strong>"EL PROPIETARIO"</strong> PAGARÁ UN INTERÉS MENSUAL DEL 3% A PARTIR DE LA FECHA OBLIGADA AL PAGO.</p>
+                </div>
+            </div>
+
+            <footer class="corp-footer">
+                <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
+                <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
+                <span class="folio-num">Página 3 de 7</span>
+            </footer>
+        </section>
+
+        <!-- ==================== PÁGINA 4 ==================== -->
+        <section class="sheet">
+            <div class="sheet-watermark">AM BIENES RAÍCES</div>
+            <div class="rubrica-margin"><span>RÚBRICA / ANTEFIRMA</span></div>
+
+            <div class="sheet-body">
+                <header class="corp-header">
+                    <div class="corp-logo-box">
+                        <div class="am-emblem">
+                            <svg viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="4"><polyline points="42,4 12,30 34,30 34,46 46,46"/></svg>
+                            <div class="emblem-text">AM<br>Bienes<br>Raíces</div>
+                        </div>
+                    </div>
+                    <div class="corp-title-block">
+                        <h2 class="doc-main-title">Contrato de Comisión Mercantil de Mediación<br>y Venta Inmobiliaria</h2>
+                        <div class="doc-sub-badges">SEGUIMIENTO DE COMPRAVENTA, VIGENCIA Y GARANTÍAS</div>
+                    </div>
+                </header>
+
+                <div class="legal-prose">
+                    <p><strong>COMISIÓN DEVENGADA:</strong> UNA VEZ QUE <strong>"EL PROMOTOR"</strong> HAYA RECIBIDO ENGANCHE O APARTADO RELACIONADO AL INMUEBLE O AL CONTAR CON EL CONTRATO DE COMPRAVENTA, CONTRATO DE PROMESA DE COMPRAVENTA, COMPRAVENTA CON RESERVA DE DOMINIO O ACUERDO DE CONDICIONES DE COMPRA EN RELACIÓN AL INMUEBLE EN MATERIA, <strong>"EL PROMOTOR"</strong> HABRÁ DEVENGADO LA COMISIÓN; SIN EMBARGO, ESTÁ OBLIGADO A DAR SEGUIMIENTO A LOS TRÁMITES DE COMPRAVENTA EN TANTO ÉSTOS NO SE VEAN OBSTRUIDOS POR TRÁMITES NO CONCLUIDOS, IMPUESTOS O DERECHOS NO PAGADOS, EVICCIÓN, MALA FE O DOLO DE PARTE DE <strong>"EL PROPIETARIO"</strong>. EN ESE CASO, <strong>"EL PROPIETARIO"</strong> DEBERÁ RESPONDER Y RESOLVER DIRECTAMENTE CON EL COMPRADOR DEL INMUEBLE LIBERANDO AL PROFESIONAL DE TODA RESPONSABILIDAD SOBRE LA PROMOCIÓN Y VENTA DEL INMUEBLE EN MATERIA.</p>
+
+                    <p><strong>VENDEMOS TU CASA EN 90 DÍAS:</strong> EL AVISO COMERCIAL Y LA MARCA "VENDEMOS TU CASA EN 90 DÍAS" SE REFIERE A QUE LA INMOBILIARIA SE OBLIGA A PROMOVER EL INMUEBLE MATERIA DE ESTE CONTRATO DURANTE <span class="dyn out_vigencia"></span> DÍAS HÁBILES O EL TIEMPO CONVENIDO EN LA CLÁUSULA PRIMERA DE ESTE CONTRATO, Y EL CUMPLIMIENTO DE LA VENTA SE MANIFIESTA COMO VÁLIDO A PARTIR DE QUE UN PROSPECTO DE COMPRA REALICE ALGÚN PAGO O FIRME DOCUMENTO QUE ACREDITE SU VOLUNTAD DE ADQUIRIR EL INMUEBLE EN MATERIA, TALES COMO LOS QUE SE SEÑALAN EN LA PRESENTE CLÁUSULA.</p>
+
+                    <p><strong>PROCESO DE COMPRAVENTA:</strong> TODA VEZ QUE <strong>"EL PROMOTOR"</strong> HAYA RECIBIDO EL ENGANCHE O APARTADO PARA LA COMPRAVENTA DEL INMUEBLE O SI EL COMPRADOR CUBRE EL REQUISITO DE COMPROMETERSE POR ESCRITO A PAGAR EL MONTO TOTAL DE LA COMPRAVENTA MENCIONADO EN LA CLÁUSULA QUINTA DE ESTE CONTRATO, <strong>"EL PROPIETARIO"</strong> SE OBLIGA A CONTINUAR CON LA COMPRAVENTA HASTA LA FIRMA DE ESCRITURA DE COMPRAVENTA AUNQUE LA FIRMA DEL CONTRATO DE PROMESA DE COMPRAVENTA Y LA ESCRITURA DE COMPRAVENTA SEAN POSTERIORES A LA VIGENCIA DEL PRESENTE CONTRATO, A EFECTO DE DAR SEGUIMIENTO A LOS TRÁMITES DE COMPRAVENTA HASTA QUE SE REALICE EL PAGO TOTAL DE LA COMPRAVENTA DEL INMUEBLE O SE FIRME LA ESCRITURA DE COMPRAVENTA ANTE NOTARIO PÚBLICO.</p>
+
+                    <p><strong>ENGANCHE O APARTADO:</strong> <strong>"EL PROPIETARIO"</strong> AUTORIZA A <strong>"EL PROMOTOR"</strong> A RECIBIR EL ENGANCHE O APARTADO DE LA FUTURA COMPRAVENTA; EN CASO QUE EL COMPRADOR PAGUE COMO ENGANCHE UNA CANTIDAD MAYOR A LA COMISIÓN, LA INMOBILIARIA SIN DILACIÓN ALGUNA COMUNICARÁ DEL HECHO A <strong>"EL PROPIETARIO"</strong> Y LE ENTREGARÁ LA CANTIDAD QUE RECIBIÓ COMO DEPÓSITO EN CUSTODIA.</p>
+
+                    <p><span class="clause-tag">OCTAVA. EXENCIÓN DE GASTOS SI NO SE VENDE Y RENOVACIÓN.-</span> <strong>"EL PROPIETARIO"</strong> NO SE VERÁ OBLIGADO A PAGAR POR LOS SERVICIOS PRESTADOS SI NO SE HA VENDIDO SU INMUEBLE AL TÉRMINO DE LA VIGENCIA DEL PRESENTE CONTRATO, CONSIDERANDO LA FIRMA DEL CONTRATO DE PROMESA DE COMPRAVENTA, ENGANCHE, APARTADO, CARTA DE INTENCIÓN DE COMPRA O CARTA OFERTA ENTRE EL COMPRADOR Y EL VENDEDOR O EL ENGANCHE ENTREGADO A <strong>"EL PROMOTOR"</strong> COMO EL CUMPLIMIENTO DE LA VENTA ASÍ COMO LOS DOCUMENTOS MENCIONADOS EN LA CLÁUSULA SÉPTIMA DEL PRESENTE CONTRATO. Y/O EN CASO QUE <strong>"EL PROPIETARIO"</strong> DESEE CANCELAR EL PRESENTE CONTRATO LO MANIFESTARÁ ENTREGANDO A <strong>"EL PROMOTOR"</strong> UN ESCRITO QUE ASÍ LO SOLICITE, CONVINIENDO EN QUE ÉSTE SE RENOVARÁ EN TODAS SUS CLÁUSULAS Y DECLARACIONES DEBIDO A QUE EL PRESENTE SE RENUEVA POR SÍ MISMO CADA PERIODO DE TIEMPO FIJADO EN LA CLÁUSULA PRIMERA DE ESTE CONTRATO.</p>
+
+                    <p><span class="clause-tag">NOVENA. GARANTÍA DE INVERSIÓN PUBLICITARIA.-</span> QUE COMO GARANTÍA PARA EL CUMPLIMIENTO Y PENA CONVENCIONAL PARA LA INMOBILIARIA, OCUPARÁ SUS PROPIOS RECURSOS PARA PROMOVER EL INMUEBLE Y, AL CASO EN QUE ÉSTE NO SE VENDA POR CAUSAS IMPUTABLES A LA INMOBILIARIA —SIENDO ÉSTAS ÚNICAMENTE LAS DERIVADAS DE LA FALTA DE PROMOCIÓN—, NO PODRÁ RECLAMAR EL PAGO DE COMISIÓN ALGUNA Y CUALQUIER CANTIDAD DE DINERO QUE HAYA GASTADO EN LA INVERSIÓN DE PROMOCIÓN Y VENTA SERÁ RESPONSABILIDAD DE <strong>"EL PROMOTOR"</strong>, DESCARTANDO LA POSIBILIDAD DE RECUPERARLA VÍA <strong>"EL PROPIETARIO"</strong>.</p>
+
+                    <p><span class="clause-tag">DÉCIMA. PERSONAL AUXILIAR Y SERVICIOS AL COMPRADOR.-</span> QUEDA EXPRESAMENTE CONVENIDO QUE CUANDO <strong>"EL PROMOTOR"</strong> SE APOYE EN PERSONAL AUXILIAR EN EL EJERCICIO DE SUS ACTIVIDADES DE PROMOCIÓN Y VENTA, DICHOS SERVICIOS SERÁN PAGADOS POR <strong>"EL PROMOTOR"</strong>, EXIMIENDO A <strong>"EL PROPIETARIO"</strong> POR CUALQUIER EXTRA YA SEA POR ELABORACIÓN DE PUBLICIDAD, MUESTREO DE INMUEBLES A COMPRADORES, SERVICIO DE EMPLEADOS, COLOCACIÓN DE PUBLICIDAD, ASESORÍA INMOBILIARIA, SEGUIMIENTO A TRÁMITES, HONORARIOS POR NEGOCIACIÓN O ALGÚN OTRO GASTO. <strong>"EL PROPIETARIO"</strong> Y <strong>"EL PROMOTOR"</strong> CONVIENEN Y RECONOCEN QUE EN CASO QUE AL COMPRADOR DEL INMUEBLE SE LE REALICE ALGÚN SERVICIO, ÉSTE SERÁ PAGADO POR EL COMPRADOR EXIMIENDO ALGÚN COBRO QUE APLIQUE A <strong>"EL PROPIETARIO"</strong> DEL INMUEBLE EN MATERIA.</p>
+
+                    <p><span class="clause-tag">DÉCIMA PRIMERA. FORMAS DE PAGO ACEPTADAS.-</span> <strong>"EL PROPIETARIO"</strong> RECIBIRÁ POR PAGO DE SU INMUEBLE LAS SIGUIENTES FORMAS DE PAGO: EFECTIVO, TRANSFERENCIA Y CRÉDITOS HIPOTECARIOS, SÓLO CUANDO LA FORMA DE PAGO CUBRA EL MONTO FIJADO EN LA CLÁUSULA QUINTA DE ESTE CONTRATO.</p>
+                </div>
+            </div>
+
+            <footer class="corp-footer">
+                <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
+                <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
+                <span class="folio-num">Página 4 de 7</span>
+            </footer>
+        </section>
+
+        <!-- ==================== PÁGINA 5 ==================== -->
+        <section class="sheet">
+            <div class="sheet-watermark">AM BIENES RAÍCES</div>
+            <div class="rubrica-margin"><span>RÚBRICA / ANTEFIRMA</span></div>
+
+            <div class="sheet-body">
+                <header class="corp-header">
+                    <div class="corp-logo-box">
+                        <div class="am-emblem">
+                            <svg viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="4"><polyline points="42,4 12,30 34,30 34,46 46,46"/></svg>
+                            <div class="emblem-text">AM<br>Bienes<br>Raíces</div>
+                        </div>
+                    </div>
+                    <div class="corp-title-block">
+                        <h2 class="doc-main-title">Contrato de Comisión Mercantil de Mediación<br>y Venta Inmobiliaria</h2>
+                        <div class="doc-sub-badges">RESPONSABILIDAD FISCAL, JURISDICCIÓN Y FIRMAS</div>
+                    </div>
+                </header>
+
+                <div class="legal-prose">
+                    <p><span class="clause-tag">DÉCIMA SEGUNDA. INCUMPLIMIENTO POSTERIOR A PROMESA.-</span> EN CASO QUE LA COMPRAVENTA NO SE REALICE POR CAUSAS IMPUTABLES A <strong>"EL PROPIETARIO"</strong> POR LAS MENCIONADAS EN LA CLÁUSULA SEXTA DE ESTE INSTRUMENTO UNA VEZ FIRMADO EL CONTRATO DE PROMESA DE COMPRAVENTA CON EL COMPRADOR, <strong>"EL PROPIETARIO"</strong> PAGARÁ A <strong>"EL PROMOTOR"</strong> EL TOTAL DE LA COMISIÓN GENERADA. SI LA OPERACIÓN NO SE REALIZA POR CAUSAS IMPUTABLES AL COMPRADOR UNA VEZ FIRMADO EL CONTRATO DE PROMESA DE COMPRAVENTA CON ÉL Y LE FUERE APLICADA ALGUNA PENA CONVENCIONAL, <strong>"EL PROMOTOR"</strong> RECIBIRÁ LA CANTIDAD QUE CORRESPONDA A SU COMISIÓN SIN QUE PUEDA RECLAMAR ALGÚN EXCEDENTE, YA QUE EL EXCEDENTE CORRESPONDE A <strong>"EL PROPIETARIO"</strong>.</p>
+
+                    <p><span class="clause-tag">DÉCIMA TERCERA. IMPUESTOS, TRÁMITES PENDIENTES E INCAUTACIÓN.-</span> <strong>"EL PROPIETARIO"</strong> CUBRIRÁ EN CASO DE NO EXENTARSE EL IMPUESTO SOBRE LA RENTA (ISR) GENERADO DE LA VENTA DE SU INMUEBLE, ASÍ COMO LOS TRÁMITES QUE TENGA PENDIENTES POR INICIAR O INCONCLUSOS PARA HACER POSIBLE LA VENTA DE SU INMUEBLE. LOS GASTOS POR ESCRITURACIÓN O CESIÓN DE DERECHOS SERÁN CUBIERTOS POR EL COMPRADOR DEL INMUEBLE O CONFORME LO MARQUE LA LEY DEL ESTADO EN QUE SE LLEVE A CABO LA ESCRITURACIÓN. EN CASO DE QUE <strong>"EL PROPIETARIO"</strong> REQUIERA QUE EL PROMOTOR REALICE CUALQUIER TRÁMITE O PROCEDIMIENTO ANTE CUALQUIER AUTORIDAD FEDERAL, ESTATAL O MUNICIPAL RELACIONADO AL INMUEBLE SEA O NO PARA EFECTOS DE VENTA, <strong>"EL PROPIETARIO"</strong> DEBERÁ PAGAR LOS GASTOS Y HONORARIOS CORRESPONDIENTES.</p>
+
+                    <p><strong>INCAUTACIÓN DE BIENES:</strong> EN CASO QUE EL INMUEBLE DURANTE LA VIGENCIA DEL PRESENTE CONTRATO PRESENTE SELLOS DE INCAUTACIÓN, RESTRICCIÓN O EXISTA CUALQUIER TIPO DE AVISOS PREVENTIVOS DE RESERVA DE DOMINIO O INCAUTACIÓN, SERÁ MOTIVO DE TERMINACIÓN DE CONTRATO Y <strong>"EL PROPIETARIO"</strong> SE OBLIGA A PAGAR A <strong>"EL PROMOTOR"</strong> EL MONTO TOTAL DE COMISIÓN Y SACAR A PAZ Y A SALVO DE TODO ASUNTO RELACIONADO AL INMUEBLE, CUBRIENDO <strong>"EL PROPIETARIO"</strong> TODOS LOS GASTOS QUE DERIVEN DE LAS ACCIONES FÍSICAS Y LEGALES.</p>
+
+                    <p><span class="clause-tag">DÉCIMA CUARTA. ACEPTACIÓN DEL ALCANCE LEGAL.-</span> <strong>"EL PROPIETARIO"</strong> Y <strong>"EL PROMOTOR"</strong> ESTÁN DE ACUERDO CON LOS TÉRMINOS Y CONDICIONES, CLÁUSULAS Y DECLARACIONES DEL PRESENTE CONTRATO, Y ASÍ RECONOCEN EL ALCANCE LEGAL DEL PRESENTE ACUERDO.</p>
+
+                    <p><span class="clause-tag">DÉCIMA QUINTA. SANEAMIENTO Y EXTENSIÓN POR RETRASOS.-</span> <strong>"EL PROPIETARIO"</strong> MANIFIESTA QUE NO HAY EVICCIÓN, VICIO OCULTO, COMPROMISO LEGAL O FÍSICO DEL INMUEBLE QUE IMPIDA, LIMITE O RETRASE LA COMPRAVENTA O SUS TRÁMITES; TAMBIÉN ASUME TODA LA RESPONSABILIDAD PRESENTE Y FUTURA POR LA DOCUMENTACIÓN Y LA VENTA DEL INMUEBLE ANTE EL COMPRADOR O CUALQUIER OTRA INSTANCIA ASÍ COMO LOS TRÁMITES QUE SE REQUIERAN PARA REALIZAR LA VENTA. <strong>"EL PROMOTOR"</strong> NO PAGARÁ LOS TRÁMITES PENDIENTES NI LOS IMPUESTOS QUE CORRESPONDAN A <strong>"EL PROPIETARIO"</strong> PARA HACER POSIBLE LA VENTA DEL INMUEBLE, POR LO QUE SERÁN CUBIERTOS POR <strong>"EL PROPIETARIO"</strong>.</p>
+
+                    <p><strong>IRREGULARIDADES EN LA DOCUMENTACIÓN:</strong> SI EXISTIESEN IRREGULARIDADES O RETRASOS EN LOS TRÁMITES IMPUTABLES YA SEA A <strong>"EL PROPIETARIO"</strong> O AL COMPRADOR DEL INMUEBLE Y EL TIEMPO DE TRÁMITES EXCEDE 90 DÍAS NATURALES POSTERIORES A LA FIRMA DEL ENGANCHE, CONTRATO DE PROMESA DE COMPRAVENTA, COMPRAVENTA O APARTADO, EL RESPONSABLE DEL RETRASO SE OBLIGA A PAGAR AL PROMOTOR LA CANTIDAD DE <strong>$10,000.00 (DIEZ MIL PESOS 00/100 M.N.)</strong> POR CONCEPTO DE EXTENSIÓN DE CONTRATO. EN CASO DE NO PAGARSE ESE MONTO EN LA FECHA PACTADA, EL PROMOTOR PODRÁ DAR POR TERMINADO EL CONTRATO Y EL RESPONSABLE DEBERÁ PAGAR EL TOTAL DE LA COMISIÓN DESCRITA EN LA CLÁUSULA SEXTA DE ESTE CONTRATO JUNTO CON LOS CARGOS POR EXTENSIÓN DE CONTRATO QUE SE ACUMULEN. EN CASO DE RECLAMACIÓN DE PARTE DEL COMPRADOR, EN EL ENTENDIDO DE QUE <strong>"EL PROPIETARIO"</strong> ES ÚNICAMENTE RESPONSABLE POR SU DOCUMENTACIÓN, ESTADO FÍSICO Y LEGAL DEL INMUEBLE, CUBRIRÁ TODOS LOS GASTOS QUE GENERE LA DEFENSA DE DICHA RECLAMACIÓN Y/O EL PAGO DE CUALESQUIERA CANTIDADES Y ACCESORIOS QUE TUVIERA <strong>"EL PROMOTOR"</strong> QUE CUBRIR POR TAL MOTIVO DESDE EL MOMENTO EN QUE ÉSTAS SEAN EXIGIDAS JUDICIALMENTE A EL PROMOTOR.</p>
+
+                    <p><span class="clause-tag">DÉCIMA SEXTA. JURISDICCIÓN Y COMPETENCIA.-</span> ESTABLECEN LAS PARTES QUE NO HAN MEDIADO ERROR, DOLO O MALA FE, LESIÓN FÍSICA, MORAL, VICIOS DE LA VOLUNTAD O VIOLENCIA, CONVINIENDO EN SOMETERSE EN TODO LO RELACIONADO CON LA INTERPRETACIÓN Y CUMPLIMIENTO A LA JURISDICCIÓN DE LAS AUTORIDADES CIVILES DEL <span class="dyn out_jurisdiccion"></span> ASÍ COMO LAS DISPOSICIONES CONTENIDAS EN EL CÓDIGO CIVIL VIGENTE, RENUNCIANDO AL FUERO QUE PUDIERA CORRESPONDERLES EN RAZÓN DE SU DOMICILIO ACTUAL O FUTURO.</p>
+
+                    <p>LEÍDO EL PRESENTE CONTRATO Y ENTERADAS LAS PARTES DE TODAS Y CADA UNA DE LAS CLÁUSULAS Y DECLARACIONES QUE EN EL MISMO SE APRECIAN, LO FIRMAN POR DUPLICADO EN <span class="dyn out_lugar_firma"></span> A <span class="dyn out_fecha_contrato"></span>.</p>
+
+                    <div class="signatures-grid">
+                        <div class="sig-card">
+                            <div class="sig-role">"EL PROMOTOR"</div>
+                            <div class="sig-line"><span class="dyn out_promotor"></span></div>
+                            <div class="sig-caption">AM Bienes Raíces &bull; Director / Comisionista</div>
+                        </div>
+                        <div class="sig-card">
+                            <div class="sig-role">"EL PROPIETARIO"</div>
+                            <div class="sig-line"><span class="dyn out_propietario_firma"></span></div>
+                            <div class="sig-caption">Comitente / Titular del Inmueble</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="corp-footer">
+                <span><strong>AM Bienes Raíces</strong> &bull; División Jurídica e Inmobiliaria</span>
+                <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
+                <span class="folio-num">Página 5 de 7</span>
+            </footer>
+        </section>
+
+        <!-- ==================== PÁGINA 6: ANEXO 1 (VERIFICACIÓN DE SERVICIOS) ==================== -->
+        <section class="sheet">
+            <div class="sheet-watermark">AM BIENES RAÍCES</div>
+            <div class="rubrica-margin"><span>RÚBRICA / ANTEFIRMA</span></div>
+
+            <div class="sheet-body">
+                <header class="corp-header">
+                    <div class="corp-logo-box">
+                        <div class="am-emblem">
+                            <svg viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="4"><polyline points="42,4 12,30 34,30 34,46 46,46"/></svg>
+                            <div class="emblem-text">AM<br>Bienes<br>Raíces</div>
+                        </div>
+                    </div>
+                    <div class="corp-title-block">
+                        <h2 class="doc-main-title">Anexo I: Verificación de Servicios<br>Previo a la Promoción y Control de Reportes</h2>
+                        <div class="doc-sub-badges">AUDITORÍA DE CALIDAD DE ATENCIÓN AL PROPIETARIO</div>
+                    </div>
+                </header>
+
+                <div class="legal-prose">
+                    <div class="section-banner">Cuestionario de Verificación Inicial</div>
+
+                    <table class="exec-table">
+                        <thead>
+                            <tr>
+                                <th style="width:7%;">NO.</th>
+                                <th style="width:75%;">CONCEPTO EVALUADO (RESPONDA CON UN "SÍ" O UN "NO")</th>
+                                <th style="width:18%; text-align:center;">SÍ / NO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align:center; font-weight:700;">1</td>
+                                <td>El asesor realizó visita de levantamiento de datos en el inmueble.</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center; font-weight:700;">2</td>
+                                <td>El asesor realizó avalúo, lo entregó puntualmente y resolvió mis dudas.</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center; font-weight:700;">3</td>
+                                <td>El asesor revisó la documentación del inmueble y expuso el proceso de Compraventa con base en la documentación y situación que presenté.</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center; font-weight:700;">4</td>
+                                <td>Recibí asesoría en relación a la oferta-demanda de la zona donde se ubica mi inmueble y el precio que éste puede tener al venderse.</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center; font-weight:700;">5</td>
+                                <td>El asesor resolvió mis dudas sobre el servicio a contratar.</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center; font-weight:700;">6</td>
+                                <td>Entiendo que es posible que se le cobre comisión al comprador por los servicios que se le presten.</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center; font-weight:700;">7</td>
+                                <td>¿La atención brindada por el asesor inmobiliario es buena?</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="tech-card" style="margin-bottom: 12px;">
+                        <div class="tech-card-title">Sus comentarios sobre nuestro asesor son muy importantes:</div>
+                        <div style="border-bottom: 1px dashed #94a3b8; height: 22px; margin-bottom: 6px;"></div>
+                        <div style="border-bottom: 1px dashed #94a3b8; height: 22px; margin-bottom: 8px;"></div>
+                        <div style="display:flex; justify-content:space-between; font-size:8.5pt; padding-top:4px;">
+                            <span><strong>FECHA:</strong> <span class="dyn out_fecha_contrato"></span></span>
+                            <span><strong>GERENTE/ADMIN.:</strong> <span class="dyn out_promotor"></span></span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; font-size:8.5pt; margin-top:6px;">
+                            <span><strong>CLIENTE(S):</strong> <span class="dyn out_propietario_firma"></span></span>
+                            <span><strong>FIRMA DE CONFORMIDAD:</strong> ____________________________</span>
+                        </div>
+                    </div>
+
+                    <div class="section-banner">Bitácora de Entrega de Reportes Mensuales</div>
+
+                    <table class="exec-table">
+                        <thead>
+                            <tr>
+                                <th style="width:62%;">REGISTRO DE ACTIVIDAD Y SEGUIMIENTO COMERCIAL</th>
+                                <th style="width:18%; text-align:center;">FECHA</th>
+                                <th style="width:20%; text-align:center;">FIRMA DEL PROPIETARIO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>PRIMER REPORTE MENSUAL:</strong> Recibí informe donde se indicaron las siguientes métricas sobre mi inmueble:<br>
+                                    &bull; Llamadas recibidas: _______ &nbsp;&bull; Muestreos realizados: _______ &nbsp;&bull; Propuestas: _______
+                                </td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>SEGUNDO REPORTE MENSUAL:</strong> Recibí informe donde se indicaron las siguientes métricas sobre mi inmueble:<br>
+                                    &bull; Llamadas recibidas: _______ &nbsp;&bull; Muestreos realizados: _______ &nbsp;&bull; Propuestas: _______
+                                </td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>TERCER REPORTE MENSUAL:</strong> Recibí informe donde se indicaron las siguientes métricas sobre mi inmueble:<br>
+                                    &bull; Llamadas recibidas: _______ &nbsp;&bull; Muestreos realizados: _______ &nbsp;&bull; Propuestas: _______
+                                </td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer class="corp-footer">
+                <span><strong>AM Bienes Raíces</strong> &bull; Control de Calidad Operativa</span>
+                <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
+                <span class="folio-num">Página 6 de 7</span>
+            </footer>
+        </section>
+
+        <!-- ==================== PÁGINA 7: ANEXO 2 (GARANTÍAS) Y ANEXO 3 (RECIBO DE LLAVES) ==================== -->
+        <section class="sheet">
+            <div class="sheet-watermark">AM BIENES RAÍCES</div>
+            <div class="rubrica-margin"><span>RÚBRICA / ANTEFIRMA</span></div>
+
+            <div class="sheet-body">
+                <header class="corp-header">
+                    <div class="corp-logo-box">
+                        <div class="am-emblem">
+                            <svg viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="4"><polyline points="42,4 12,30 34,30 34,46 46,46"/></svg>
+                            <div class="emblem-text">AM<br>Bienes<br>Raíces</div>
+                        </div>
+                    </div>
+                    <div class="corp-title-block">
+                        <h2 class="doc-main-title">Anexo II: Garantías del Servicio Inmobiliario<br>y Anexo III: Constancia de Recepción de Llaves</h2>
+                        <div class="doc-sub-badges">NUESTRO COMPROMISO ES CON USTED, POR ESO LO PONEMOS POR ESCRITO</div>
+                    </div>
+                </header>
+
+                <div class="legal-prose" style="font-size:8.6pt; line-height:1.36;">
+                    <p style="margin-bottom:6px;">SU ASESOR INMOBILIARIO ESTÁ CAPACITADO PARA DARLE SERVICIOS PROFESIONALES QUE LE PERMITEN VENDER O RENTAR SU INMUEBLE; A CONTINUACIÓN PONEMOS A SUS ÓRDENES NUESTRO PLAN DE SERVICIOS GARANTIZADOS:</p>
+
+                    <div class="guarantees-grid">
+                        <div class="guarantee-item"><strong>1. Avalúo Comercial:</strong> Por medio de un análisis de mercado efectuado específicamente para su inmueble determinaremos el precio de promoción y venta para su propiedad, tomando en cuenta procedimientos valuatorios así como los indicadores de poder adquisitivo de compradores en la zona donde se encuentra el inmueble. En este estudio también determinamos el plan de promoción que ha de seguirse para su bien raíz.</div>
+                        <div class="guarantee-item"><strong>2. Asesoría Legal-Fiscal:</strong> Realizaremos este análisis con el fin de determinar el proceso jurídico de compraventa e impuestos; así podrá planificar los tiempos de la compraventa, trámites y prever sus pagos de impuestos oportunamente.</div>
+                        <div class="guarantee-item"><strong>3. Exclusividad:</strong> Es nuestra prioridad brindarle un servicio de alta calidad; por esto trabajamos por exclusiva con el objeto de invertir en su inmueble con la seguridad de retorno de inversión. Esto confirma nuestro compromiso con usted y así podemos generar estrategias publicitarias en las cuales los clientes compradores o arrendatarios que llegan a otras inmobiliarias también tengan acceso a su inmueble sin necesidad de que usted haga algún pago extra o trate con más de un asesor.</div>
+                        <div class="guarantee-item"><strong>4. Mercadotecnia Profesional:</strong> Es indispensable que su bien raíz tenga la publicidad adecuada al nicho de mercado en que se encuentra, por lo que desde el avalúo lo planeamos. Entre los medios resaltan: publicidad de calle, en el inmueble, material web, bolsas inmobiliarias, medios impresos y exposiciones inmobiliarias.</div>
+                        <div class="guarantee-item"><strong>5. Vendemos tu Casa en 90 Días &reg;:</strong> Esta garantía aplica sólo para inmuebles habitacionales unifamiliares y comerciales en zonas urbanas de 1er orden, con un valor de venta no mayor a 2 millones de pesos; no aplica para inmuebles en copropiedad, con adeudos, hipotecas, juicios pendientes, sin título de propiedad y con más de una unidad susceptible a arrendamiento.</div>
+                        <div class="guarantee-item"><strong>6. Selección de Clientes y Muestreo:</strong> Filtramos y clasificamos a nuestros clientes para evitar llevar "turistas" y validar su forma de pago. Al mostrar su propiedad nuestros asesores contarán con ficha técnica y explicarán el proceso específico de compraventa, manteniéndole informado periódicamente sobre nuestra labor.</div>
+                        <div class="guarantee-item"><strong>7. Cierre a Valor Lleno y Seguimiento:</strong> Trabajamos a valor lleno para avisarle en cuanto hayamos cerrado la venta con un cliente que cubra el monto acordado sin regateos ni estrés. Su asesor dará seguimiento puntual con la notaría, institución crediticia, valuador y bróker hasta la conclusión (no realizamos gestiones ni trámites adicionales a menos que se nos contrate para ello).</div>
+                    </div>
+
+                    <div class="tech-card" style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                        <div><strong>Gerente:</strong> <span class="dyn out_promotor"></span> &nbsp;|&nbsp; <strong>Cel.</strong> <span class="dyn out_tel_promotor"></span></div>
+                        <div><strong>Fecha:</strong> <span class="dyn out_fecha_contrato"></span> &nbsp;|&nbsp; <strong>Inicio Promoción:</strong> <span class="dyn out_fecha_inicio"></span></div>
+                    </div>
+
+                    <!-- ANEXO III: RECIBO DE LLAVES INTEGRADO EN CAJA FORMAL -->
+                    <div class="section-banner" style="margin-top:12px;">Anexo III: Recibo de Llaves para Muestreo</div>
+
+                    <div class="price-highlight-box" style="background:#ffffff; border:1.5px solid var(--am-navy);">
+                        <p style="margin-bottom:6px; font-size:8.8pt;">POR MEDIO DE LA PRESENTE CONSTANCIA, <strong><span class="dyn out_promotor"></span></strong> RECIBE JUEGO DE LLAVES DEL INMUEBLE UBICADO EN: <span class="dyn out_llaves_ubicacion"></span>.</p>
+                        <p style="margin-bottom:0; font-size:8.8pt;">ENTREGADAS POR PARTE DE LOS PROPIETARIOS <strong><span class="dyn out_llaves_prop"></span></strong>, DE USO ESTRICTAMENTE EXCLUSIVO PARA REALIZAR MUESTREOS DE LA PROPIEDAD PARA LA PROMOCIÓN Y VENTA DEL MISMO.</p>
+
+                        <div class="signatures-grid" style="margin-top:24px;">
+                            <div class="sig-card" style="padding:6px 10px;">
+                                <div class="sig-role" style="margin-bottom:26px;">RECIBE LLAVES EN CUSTODIA</div>
+                                <div class="sig-line"><span class="dyn out_promotor"></span></div>
+                                <div class="sig-caption">AM Bienes Raíces</div>
+                            </div>
+                            <div class="sig-card" style="padding:6px 10px;">
+                                <div class="sig-role" style="margin-bottom:26px;">ENTREGA LLAVES DE CONFORMIDAD</div>
+                                <div class="sig-line"><span class="dyn out_llaves_prop"></span></div>
+                                <div class="sig-caption">El Propietario</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="corp-footer">
+                <span><strong>AM Bienes Raíces</strong> &bull; Garantías y Custodia Patrimonial</span>
+                <span class="slogan-badge">Vendemos tu Casa en 90 Días &reg;</span>
+                <span class="folio-num">Página 7 de 7</span>
+            </footer>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    // Convertidor de números a letras en español (Pesos Mexicanos)
+    function numeroALetrasMXN(numStr) {
+        const clean = numStr.replace(/[^0-9.]/g, '');
+        if (!clean || isNaN(clean)) return '';
+        const partes = clean.split('.');
+        const entero = parseInt(partes[0], 10);
+        const centavos = partes[1] ? partes[1].padEnd(2, '0').slice(0, 2) : '00';
+
+        if (entero === 0) return 'CERO PESOS M.N. ' + centavos + '/100';
+
+        const unidades = ['', 'UN', 'DOS', 'TRES', 'CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE'];
+        const decenas = ['', 'DIEZ', 'VEINTE', 'TREINTA', 'CUARENTA', 'CINCUENTA', 'SESENTA', 'SETENTA', 'OCHENTA', 'NOVENTA'];
+        const diezY = ['DIEZ', 'ONCE', 'DOCE', 'TRECE', 'CATORCE', 'QUINCE', 'DIECISÉIS', 'DIECISIETE', 'DIECIOCHO', 'DIECINUEVE'];
+        const veinti = ['VEINTE', 'VEINTIÚN', 'VEINTIDÓS', 'VEINTITRÉS', 'VEINTICUATRO', 'VEINTICINCO', 'VEINTISÉIS', 'VEINTISIETE', 'VEINTIOCHO', 'VEINTINUEVE'];
+        const centenas = ['', 'CIENTO', 'DOSCIENTOS', 'TRESCIENTOS', 'CUATROCIENTOS', 'QUINIENTOS', 'SEISCIENTOS', 'SETECIENTOS', 'OCHOCIENTOS', 'NOVECIENTOS'];
+
+        function convertirGrupo(n) {
+            if (n === 0) return '';
+            if (n === 100) return 'CIEN';
+            let c = Math.floor(n / 100);
+            let d = Math.floor((n % 100) / 10);
+            let u = n % 10;
+            let res = '';
+            if (c > 0) res += centenas[c] + ' ';
+            let du = n % 100;
+            if (du >= 10 && du <= 19) {
+                res += diezY[du - 10];
+            } else if (du >= 20 && du <= 29) {
+                res += veinti[du - 20];
+            } else {
+                if (d > 0) {
+                    res += decenas[d];
+                    if (u > 0) res += ' Y ';
+                }
+                if (u > 0) res += unidades[u];
+            }
+            return res.trim();
+        }
+
+        let millones = Math.floor(entero / 1000000);
+        let miles = Math.floor((entero % 1000000) / 1000);
+        let resto = entero % 1000;
+
+        let texto = '';
+        if (millones === 1) {
+            texto += 'UN MILLÓN ';
+        } else if (millones > 1) {
+            texto += convertirGrupo(millones) + ' MILLONES ';
+        }
+
+        if (miles === 1) {
+            texto += 'MIL ';
+        } else if (miles > 1) {
+            texto += convertirGrupo(miles) + ' MIL ';
+        }
+
+        if (resto > 0) {
+            texto += convertirGrupo(resto) + ' ';
+        }
+
+        const de = (resto === 0 && miles === 0 && millones > 0) ? 'DE ' : '';
+        return (texto.trim() + ' ' + de + 'PESOS M.N. ' + centavos + '/100').replace(/\s+/g, ' ');
+    }
+
+    function updatePriceWords(tipo) {
+        if (tipo === 'prom') {
+            const val = document.getElementById('in_precio_prom').value;
+            const letras = numeroALetrasMXN(val);
+            if (letras) document.getElementById('in_precio_prom_letra').value = letras;
+        } else if (tipo === 'venta') {
+            const val = document.getElementById('in_precio_venta').value;
+            const letras = numeroALetrasMXN(val);
+            if (letras) document.getElementById('in_precio_venta_letra').value = letras;
+        }
+        syncAll();
+    }
+
+    function toggleLlavesMode() {
+        const mode = document.getElementById('in_sync_llaves').value;
+        document.getElementById('manual_llaves_box').style.display = (mode === 'no') ? 'block' : 'none';
+        syncAll();
+    }
+
+    function setClassText(cls, val) {
+        const nodes = document.getElementsByClassName(cls);
+        for (let i = 0; i < nodes.length; i++) {
+            nodes[i].textContent = val;
+        }
+    }
+
+    function syncAll() {
+        const keys = [
+            'propietario', 'propietario_firma', 'ine', 'dom_prop', 'tel_prop',
+            'promotor', 'tel_promotor', 'dom_promotor', 'ubicacion', 'escritura',
+            'terreno', 'construccion', 'predial_num', 'ad_agua', 'ad_predial',
+            'ad_luz', 'ad_hipoteca', 'ad_embargo', 'precio_prom', 'precio_prom_letra',
+            'precio_venta', 'precio_venta_letra', 'vigencia', 'comision',
+            'm1_dias', 'm1_hrs', 'm2_dias', 'm2_hrs', 'jurisdiccion',
+            'lugar_firma', 'fecha_contrato', 'fecha_inicio'
+        ];
+
+        keys.forEach(k => {
+            const el = document.getElementById('in_' + k);
+            if (el) setClassText('out_' + k, el.value);
+        });
+
+        const mode = document.getElementById('in_sync_llaves').value;
+        if (mode === 'si') {
+            setClassText('out_llaves_ubicacion', document.getElementById('in_ubicacion').value);
+            setClassText('out_llaves_prop', document.getElementById('in_propietario_firma').value);
+        } else {
+            setClassText('out_llaves_ubicacion', document.getElementById('in_llaves_ubicacion').value);
+            setClassText('out_llaves_prop', document.getElementById('in_llaves_prop').value);
+        }
+    }
+
+    function imprimirContrato() {
+        try { window.print(); } catch (e) { /* la vista previa no permite imprimir directamente */ }
+        const nota = document.getElementById('aviso-impresion');
+        if (nota) {
+            nota.style.display = 'block';
+            setTimeout(function () { nota.style.display = 'none'; }, 7000);
+        }
+    }
+
+    window.onload = syncAll;
+</script>
+
+</body>
+</html>
