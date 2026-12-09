@@ -708,6 +708,8 @@
         @media print {
             body {
                 background: #ffffff;
+                margin: 0;
+                padding: 0;
             }
             .sidebar-form {
                 display: none !important;
@@ -718,51 +720,66 @@
                 display: block;
             }
             .sheet {
-                display: block;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
                 width: 215.9mm;
-                height: auto;
+                height: 279mm;
                 min-height: 0;
-                overflow: visible;
+                max-height: 279mm;
+                overflow: hidden;
                 box-shadow: none;
                 margin: 0;
-                padding: 12mm 16mm 12mm 16mm;
+                padding: 10mm 14mm 10mm 14mm;
                 page-break-after: always;
                 break-after: page;
+                page-break-inside: avoid;
+                break-inside: avoid;
             }
             .sheet:last-child {
                 page-break-after: auto;
                 break-after: auto;
             }
             .sheet-body {
-                display: block;
-                flex: none;
+                flex: 1;
             }
-            .corp-footer {
-                position: static;
+            .corp-header {
+                padding-bottom: 6px;
+                margin-bottom: 10px;
             }
             .legal-prose {
-                font-size: 8.7pt;
-                line-height: 1.40;
+                font-size: 8.2pt !important;
+                line-height: 1.33 !important;
             }
             .legal-prose p {
-                margin-bottom: 6px;
+                margin-bottom: 5px;
             }
             .section-banner {
-                margin: 9px 0 6px 0;
+                margin: 7px 0 5px 0;
+                padding: 3px 10px;
             }
             .sub-banner {
-                margin: 8px 0 5px 0;
+                margin: 6px 0 4px 0;
             }
             .signatures-grid {
-                margin-top: 22px;
+                margin-top: 16px !important;
                 page-break-inside: avoid;
                 break-inside: avoid;
             }
             .sig-role {
-                margin-bottom: 30px;
+                margin-bottom: 24px !important;
             }
             .legal-list li {
-                margin-bottom: 3.5px;
+                margin-bottom: 2.5px;
+            }
+            .guarantee-item {
+                padding: 4px 8px;
+                font-size: 8.1pt;
+                line-height: 1.3;
+            }
+            .corp-footer {
+                margin-top: 6px;
+                padding-top: 5px;
             }
             .dyn {
                 background-color: transparent !important;
@@ -1249,7 +1266,7 @@
                 <div class="legal-prose">
                     <p><span class="clause-tag">DÉCIMA SEGUNDA. INCUMPLIMIENTO POSTERIOR A PROMESA.-</span> EN CASO QUE LA COMPRAVENTA NO SE REALICE POR CAUSAS IMPUTABLES A <strong>"EL PROPIETARIO"</strong> POR LAS MENCIONADAS EN LA CLÁUSULA SEXTA DE ESTE INSTRUMENTO UNA VEZ FIRMADO EL CONTRATO DE PROMESA DE COMPRAVENTA CON EL COMPRADOR, <strong>"EL PROPIETARIO"</strong> PAGARÁ A <strong>"EL PROMOTOR"</strong> EL TOTAL DE LA COMISIÓN GENERADA. SI LA OPERACIÓN NO SE REALIZA POR CAUSAS IMPUTABLES AL COMPRADOR UNA VEZ FIRMADO EL CONTRATO DE PROMESA DE COMPRAVENTA CON ÉL Y LE FUERE APLICADA ALGUNA PENA CONVENCIONAL, <strong>"EL PROMOTOR"</strong> RECIBIRÁ LA CANTIDAD QUE CORRESPONDA A SU COMISIÓN SIN QUE PUEDA RECLAMAR ALGÚN EXCEDENTE, YA QUE EL EXCEDENTE CORRESPONDE A <strong>"EL PROPIETARIO"</strong>.</p>
 
-                    <p><span class="clause-tag">DÉCIMA TERCERA. IMPUESTOS, TRÁMITES PENDIENTES E INCAUTACIÓN.-</span> <strong>"EL PROPIETARIO"</strong> CUBRIRÁ EN CASO DE NO EXENTARSE EL IMPUESTO SOBRE LA RENTA (ISR) GENERADO DE LA VENTA DE SU INMUEBLE, ASÍ COMO LOS TRÁMITES QUE TENGA PENDIENTES POR INICIAR O INCONCLUSOS PARA HACER POSIBLE LA VENTA DE SU INMUEBLE. LOS GASTOS POR ESCRITURACIÓN O CESIÓN DE DERECHOS SERÁN CUBIERTOS POR EL COMPRADOR DEL INMUEBLE O CONFORME LO MARQUE LA LEY DEL ESTADO EN QUE SE LLEVE A CABO LA ESCRITURACIÓN. EN CASO DE QUE <strong>"EL PROPIETARIO"</strong> REQUIERA QUE EL PROMOTOR REALICE CUALQUIER TRÁMITE O PROCEDIMIENTO ANTE CUALQUIER AUTORIDAD FEDERAL, ESTATAL O MUNICIPAL RELACIONADO AL INMUEBLE SEA O NO PARA EFECTOS DE VENTA, <strong>"EL PROPIETARIO"</strong> DEBERÁ PAGAR LOS GASTOS Y HONORARIOS CORRESPONDIENTES.</p>
+                    <p><span class="clause-tag">DÉCIMA TERCERA. IMPUESTOS, TRÁMITES PENDIENTES E INCAUTACIÓN.-</span> <strong>"EL PROPIETARIO"</strong> CUBRIRÁ EN CASO DE NO EXENTARSE EL IMPUESTO SOBRE LA RENTA (ISR) GENERADO DE LA VENTA DE SU INMUEBLE, ASÍ COMO LOS TRÁMITES QUE TENGA PENDIENTES POR INICIAR O INCONCLUSOS PARA HACER POSIBLE LA VENTA DE SU INMUEBLE. LOS GASTOS POR ESCRITURACIÓN O CESIÓN DE DERECHOS SERÁN CUBIERTOS POR EL COMPRADOR DEL INMUEBLE O CONFORME LO MARQUE LA LEY DEL ESTADO EN QUE SE LLEVE A CABO LA ESCRITURACIÓN. EN CASO DE QUE <strong>"EL PROPIETARIO"</strong> REQUIERA QUE EL PROMOTOR REALICE CUALQUIER TRÁMITITE O PROCEDIMIENTO ANTE CUALQUIER AUTORIDAD FEDERAL, ESTATAL O MUNICIPAL RELACIONADO AL INMUEBLE SEA O NO PARA EFECTOS DE VENTA, <strong>"EL PROPIETARIO"</strong> DEBERÁ PAGAR LOS GASTOS Y HONORARIOS CORRESPONDIENTES.</p>
 
                     <p><strong>INCAUTACIÓN DE BIENES:</strong> EN CASO QUE EL INMUEBLE DURANTE LA VIGENCIA DEL PRESENTE CONTRATO PRESENTE SELLOS DE INCAUTACIÓN, RESTRICCIÓN O EXISTA CUALQUIER TIPO DE AVISOS PREVENTIVOS DE RESERVA DE DOMINIO O INCAUTACIÓN, SERÁ MOTIVO DE TERMINACIÓN DE CONTRATO Y <strong>"EL PROPIETARIO"</strong> SE OBLIGA A PAGAR A <strong>"EL PROMOTOR"</strong> EL MONTO TOTAL DE COMISIÓN Y SACAR A PAZ Y A SALVO DE TODO ASUNTO RELACIONADO AL INMUEBLE, CUBRIENDO <strong>"EL PROPIETARIO"</strong> TODOS LOS GASTOS QUE DERIVEN DE LAS ACCIONES FÍSICAS Y LEGALES.</p>
 
@@ -1457,20 +1474,7 @@
 
                     <div class="price-highlight-box" style="background:#ffffff; border:1.5px solid var(--am-navy);">
                         <p style="margin-bottom:6px; font-size:8.8pt;">POR MEDIO DE LA PRESENTE CONSTANCIA, <strong><span class="dyn out_promotor"></span></strong> RECIBE JUEGO DE LLAVES DEL INMUEBLE UBICADO EN: <span class="dyn out_llaves_ubicacion"></span>.</p>
-                        <p style="margin-bottom:0; font-size:8.8pt;">ENTREGADAS POR PARTE DE LOS PROPIETARIOS <strong><span class="dyn out_llaves_prop"></span></strong>, DE USO ESTRICTAMENTE EXCLUSIVO PARA REALIZAR MUESTREOS DE LA PROPIEDAD PARA LA PROMOCIÓN Y VENTA DEL MISMO.</p>
-
-                        <div class="signatures-grid" style="margin-top:24px;">
-                            <div class="sig-card" style="padding:6px 10px;">
-                                <div class="sig-role" style="margin-bottom:26px;">RECIBE LLAVES EN CUSTODIA</div>
-                                <div class="sig-line"><span class="dyn out_promotor"></span></div>
-                                <div class="sig-caption">AM Bienes Raíces</div>
-                            </div>
-                            <div class="sig-card" style="padding:6px 10px;">
-                                <div class="sig-role" style="margin-bottom:26px;">ENTREGA LLAVES DE CONFORMIDAD</div>
-                                <div class="sig-line"><span class="dyn out_llaves_prop"></span></div>
-                                <div class="sig-caption">El Propietario</div>
-                            </div>
-                        </div>
+                        <p style="margin-bottom:0; font-size:8.8pt;">POR MEDIO DE LA PRESENTE CONSTANCIA, <strong><span class="dyn out_promotor"></span></strong> RECIBE JUEGO DE LLAVES DEL INMUEBLE UBICADO EN: <span class="dyn out_llaves_ubicacion"></span>.</p>
                     </div>
                 </div>
             </div>
