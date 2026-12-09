@@ -985,6 +985,14 @@
                 </div>
             </div>
             <div class="input-group">
+                <label>¿Se entregan llaves del inmueble?</label>
+                <select id="in_incluye_llaves" onchange="toggleAnexoLlaves()">
+                    <option value="si" selected>Sí — incluir el Anexo III: Recibo de Llaves</option>
+                    <option value="no">No — omitir el Anexo III</option>
+                </select>
+            </div>
+            <div id="llaves_form_box">
+            <div class="input-group">
                 <label>Datos del Recibo de Llaves</label>
                 <select id="in_sync_llaves" onchange="toggleLlavesMode()">
                     <option value="si" selected>Sincronizar automáticamente con el contrato</option>
@@ -1000,6 +1008,7 @@
                     <label>Propietarios en Recibo de Llaves</label>
                     <input type="text" id="in_llaves_prop" value="NOMBRE DEL PROPIETARIO" oninput="syncAll()">
                 </div>
+            </div>
             </div>
         </div>
 
@@ -1446,7 +1455,7 @@
                         </div>
                     </div>
                     <div class="corp-title-block">
-                        <h2 class="doc-main-title">Anexo II: Garantías del Servicio Inmobiliario<br>y Anexo III: Constancia de Recepción de Llaves</h2>
+                        <h2 class="doc-main-title">Anexo II: Garantías del Servicio Inmobiliario<span class="titulo-anexo-iii"><br>y Anexo III: Constancia de Recepción de Llaves</span></h2>
                         <div class="doc-sub-badges">NUESTRO COMPROMISO ES CON USTED, POR ESO LO PONEMOS POR ESCRITO</div>
                     </div>
                 </header>
@@ -1470,11 +1479,25 @@
                     </div>
 
                     <!-- ANEXO III: RECIBO DE LLAVES INTEGRADO EN CAJA FORMAL -->
+                    <div id="anexo_llaves_block">
                     <div class="section-banner" style="margin-top:12px;">Anexo III: Recibo de Llaves para Muestreo</div>
 
                     <div class="price-highlight-box" style="background:#ffffff; border:1.5px solid var(--am-navy);">
-                        <p style="margin-bottom:6px; font-size:8.8pt;">POR MEDIO DE LA PRESENTE CONSTANCIA, <strong><span class="dyn out_promotor"></span></strong> RECIBE JUEGO DE LLAVES DEL INMUEBLE UBICADO EN: <span class="dyn out_llaves_ubicacion"></span>.</p>
-                        <p style="margin-bottom:0; font-size:8.8pt;">POR MEDIO DE LA PRESENTE CONSTANCIA, <strong><span class="dyn out_promotor"></span></strong> RECIBE JUEGO DE LLAVES DEL INMUEBLE UBICADO EN: <span class="dyn out_llaves_ubicacion"></span>.</p>
+                        <p style="margin-bottom:10px; font-size:8.8pt;">POR MEDIO DE LA PRESENTE CONSTANCIA, <strong><span class="dyn out_promotor"></span></strong> RECIBE JUEGO DE LLAVES DEL INMUEBLE UBICADO EN: <span class="dyn out_llaves_ubicacion"></span>.</p>
+                        <p style="margin-bottom:0; font-size:8.8pt;">ENTREGADAS POR PARTE DE LOS PROPIETARIOS <span class="dyn out_llaves_prop"></span>, DE USO ESTRICTAMENTE EXCLUSIVO PARA REALIZAR MUESTREOS DE LA PROPIEDAD PARA LA PROMOCIÓN Y VENTA DEL MISMO.</p>
+                        <div class="signatures-grid" style="margin-top:14px;">
+                            <div class="sig-card">
+                                <div class="sig-role">Recibe llaves en custodia</div>
+                                <div class="sig-line"><span class="dyn out_promotor"></span></div>
+                                <div class="sig-caption">AM Bienes Raíces</div>
+                            </div>
+                            <div class="sig-card">
+                                <div class="sig-role">Entrega llaves de conformidad</div>
+                                <div class="sig-line"><span class="dyn out_llaves_prop"></span></div>
+                                <div class="sig-caption">El Propietario</div>
+                            </div>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -1573,6 +1596,16 @@
         syncAll();
     }
 
+    function toggleAnexoLlaves() {
+        const incluye = document.getElementById('in_incluye_llaves').value === 'si';
+        document.getElementById('anexo_llaves_block').style.display = incluye ? 'block' : 'none';
+        document.getElementById('llaves_form_box').style.display = incluye ? 'block' : 'none';
+        const tit = document.getElementsByClassName('titulo-anexo-iii');
+        for (let i = 0; i < tit.length; i++) {
+            tit[i].style.display = incluye ? '' : 'none';
+        }
+    }
+
     function setClassText(cls, val) {
         const nodes = document.getElementsByClassName(cls);
         for (let i = 0; i < nodes.length; i++) {
@@ -1615,7 +1648,7 @@
         }
     }
 
-    window.onload = syncAll;
+    window.onload = function () { syncAll(); toggleAnexoLlaves(); };
 </script>
 
 </body>
