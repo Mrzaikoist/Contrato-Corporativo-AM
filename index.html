@@ -948,16 +948,38 @@
             <div class="input-group">
                 <label>Horario Muestreo 1 (Días / Horas)</label>
                 <div class="grid-2">
-                    <input type="text" id="in_m1_dias" placeholder="Ej. LUN A VIE" value="LUNES A VIERNES" oninput="syncAll()">
+                    <select id="in_m1_dias" onchange="toggleDiasOtro(1)">
+                        <option value="LUNES A VIERNES" selected>Lunes a Viernes</option>
+                        <option value="LUNES A SÁBADO">Lunes a Sábado</option>
+                        <option value="SÁBADO Y DOMINGO">Sábado y Domingo</option>
+                        <option value="TODOS LOS DÍAS">Todos los días</option>
+                        <option value="LUNES, MIÉRCOLES Y VIERNES">Lunes, Miércoles y Viernes</option>
+                        <option value="MARTES Y JUEVES">Martes y Jueves</option>
+                        <option value="SOLO SÁBADOS">Solo Sábados</option>
+                        <option value="SOLO DOMINGOS">Solo Domingos</option>
+                        <option value="otro">Otro (escribir manualmente)</option>
+                    </select>
                     <input type="text" id="in_m1_hrs" value="00:00 HRS A LAS 00:00 HRS." oninput="syncAll()">
                 </div>
+                <input type="text" id="in_m1_dias_otro" placeholder="Escribe los días, ej. LUNES Y MIÉRCOLES" style="display:none; margin-top:6px;" oninput="syncAll()">
             </div>
             <div class="input-group">
                 <label>Horario Muestreo 2 (Días / Horas)</label>
                 <div class="grid-2">
-                    <input type="text" id="in_m2_dias" placeholder="Ej. SÁB Y DOM" value="SÁBADO Y DOMINGO" oninput="syncAll()">
+                    <select id="in_m2_dias" onchange="toggleDiasOtro(2)">
+                        <option value="LUNES A VIERNES">Lunes a Viernes</option>
+                        <option value="LUNES A SÁBADO">Lunes a Sábado</option>
+                        <option value="SÁBADO Y DOMINGO" selected>Sábado y Domingo</option>
+                        <option value="TODOS LOS DÍAS">Todos los días</option>
+                        <option value="LUNES, MIÉRCOLES Y VIERNES">Lunes, Miércoles y Viernes</option>
+                        <option value="MARTES Y JUEVES">Martes y Jueves</option>
+                        <option value="SOLO SÁBADOS">Solo Sábados</option>
+                        <option value="SOLO DOMINGOS">Solo Domingos</option>
+                        <option value="otro">Otro (escribir manualmente)</option>
+                    </select>
                     <input type="text" id="in_m2_hrs" value="00:00 HRS A LAS 00:00 HRS." oninput="syncAll()">
                 </div>
+                <input type="text" id="in_m2_dias_otro" placeholder="Escribe los días, ej. LUNES Y MIÉRCOLES" style="display:none; margin-top:6px;" oninput="syncAll()">
             </div>
         </div>
 
@@ -1596,6 +1618,13 @@
         syncAll();
     }
 
+    function toggleDiasOtro(n) {
+        const sel = document.getElementById('in_m' + n + '_dias');
+        const otro = document.getElementById('in_m' + n + '_dias_otro');
+        otro.style.display = (sel.value === 'otro') ? 'block' : 'none';
+        syncAll();
+    }
+
     function toggleAnexoLlaves() {
         const incluye = document.getElementById('in_incluye_llaves').value === 'si';
         document.getElementById('anexo_llaves_block').style.display = incluye ? 'block' : 'none';
@@ -1627,6 +1656,12 @@
         keys.forEach(k => {
             const el = document.getElementById('in_' + k);
             if (el) setClassText('out_' + k, el.value);
+        });
+
+        ['m1', 'm2'].forEach(function (p) {
+            const sel = document.getElementById('in_' + p + '_dias');
+            const otro = document.getElementById('in_' + p + '_dias_otro');
+            if (sel && otro && sel.value === 'otro') setClassText('out_' + p + '_dias', otro.value);
         });
 
         const mode = document.getElementById('in_sync_llaves').value;
